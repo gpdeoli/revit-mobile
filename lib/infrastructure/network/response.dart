@@ -1,21 +1,11 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class Response<T> {
+  final T data;
+  final int statusCode;
+  final Map<String, String> headers;
 
-part 'response.freezed.dart';
-
-@freezed
-class Response<T> with _$Response<T> {
-  const factory Response({
-    required T data,
-    required int statusCode,
-    required Map<String, String> headers,
-  }) = _Response;
-
-  @override
-  T get data => this.data;
-
-  @override
-  Map<String, String> get headers => this.headers;
-
-  @override
-  int get statusCode => this.statusCode;
+  const Response({
+    required this.data,
+    required this.statusCode,
+    Map<String, String>? headers,
+  }) : headers = headers ?? const {};
 }
