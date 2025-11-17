@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:revit_mobile/app/di/service_locator.dart';
 import 'package:revit_mobile/app/themes/themes.dart';
 
 void main() {
+  setupServices();
   runApp(const MyApp());
 }
 
@@ -25,6 +27,8 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(Object context) {
-    return Scaffold(body: Center(child: Text("Revit")));
+    return Scaffold(
+      body: Center(child: Text(const String.fromEnvironment('SERVER_HOST'))),
+    );
   }
 }
