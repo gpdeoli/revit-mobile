@@ -1,0 +1,1 @@
+enum RequestResetPassError { serverError, unknown }

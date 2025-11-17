@@ -1,9 +1,14 @@
 import 'package:revit_mobile/infrastructure/network/request_exception.dart';
 import 'package:revit_mobile/src/auth/data/datasources/auth_service.dart';
+import 'package:revit_mobile/src/auth/domain/models/errors/identifiers_check_error.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/login_errors.dart';
+import 'package:revit_mobile/src/auth/domain/models/errors/request_reset_pass_error.dart';
+import 'package:revit_mobile/src/auth/domain/models/errors/reset_pass_error.dart';
+import 'package:revit_mobile/src/auth/domain/models/request_reset_pass_credentials.dart';
+import 'package:revit_mobile/src/auth/domain/models/reset_pass_data.dart';
 import 'package:revit_mobile/src/auth/domain/models/sign_up_data.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/sign_up_errors.dart';
-import 'package:revit_mobile/src/auth/domain/models/user_credentials.dart';
+import 'package:revit_mobile/src/auth/domain/models/login_credentials.dart';
 import 'package:revit_mobile/src/auth/domain/repositories/auth_repository.dart';
 import 'package:revit_mobile/src/core/datasource/secure_storage.dart';
 import 'package:revit_mobile/src/utils/result.dart';
@@ -15,7 +20,7 @@ class RemoAuthRepository extends IAuthRepository {
   final SecureStorage _secureStorage;
 
   @override
-  Future<Result<void, LoginErrors>> login(UserCredentials credentials) async {
+  Future<Result<void, LoginErrors>> login(LoginCredentials credentials) async {
     try {
       final tokens = await _authService.login(credentials);
       await _secureStorage.writeTokens(tokens.accessToken, tokens.refreshToken);
@@ -41,12 +46,77 @@ class RemoAuthRepository extends IAuthRepository {
       final _ = await _authService.registerUser(data);
       return Result.success(null);
     } on RequestException<ConflictError> catch (e) {
-      if (e.statusCode == 409 && e.error != null) {
-        return Result.failure(SignUpError.conflict(details: e.error!.details));
+      final error = e.error;
+      if (e.statusCode == 409 && error != null) {
+        return Result.failure(SignUpError.conflict(details: error.details));
       }
       return Result.failure(SignUpError.serverError());
     } catch (e) {
       return Result.failure(SignUpError.unknown());
+    }
+  }
+
+  @override
+  Future<Result<void, IdentifiersCheckError>> checkEmailAvailability(
+    String email,
+  ) async {
+    try {
+      final _ = await _authService.checkEmailAvailability(email);
+      return Result.success(null);
+    } on RequestException catch (e) {
+      if (e.statusCode == 409) {
+        return Result.failure(IdentifiersCheckError.conflict);
+      }
+      return Result.failure(IdentifiersCheckError.serverErrror);
+    } catch (_) {
+      return Result.failure(IdentifiersCheckError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, IdentifiersCheckError>> checkNicknameAvailability(
+    String nickname,
+  ) async {
+    try {
+      final _ = await _authService.checkNicknameAvailability(nickname);
+      return Result.success(null);
+    } on RequestException catch (e) {
+      if (e.statusCode == 409) {
+        return Result.failure(IdentifiersCheckError.conflict);
+      }
+      return Result.failure(IdentifiersCheckError.serverErrror);
+    } catch (_) {
+      return Result.failure(IdentifiersCheckError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, RequestResetPassError>> requestResetPass(
+    RequestResetPassCredentials credentials,
+  ) async {
+    try {
+      final _ = await _authService.requestResetPass(credentials);
+      return Result.success(null);
+    } on RequestException catch (_) {
+      return Result.failure(RequestResetPassError.serverError);
+    } catch (_) {
+      return Result.failure(RequestResetPassError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, ResetPassError>> resetPass(ResetPassData data) async {
+    try {
+      final _ = await _authService.resetPass(data);
+      return Result.success(null);
+    } on RequestException<ResetPassError> catch (e) {
+      final error = e.error;
+      if (error != null) {
+        return Result.failure(error);
+      }
+      return Result.failure(ResetPassError.serverError());
+    } catch (_) {
+      return Result.failure(ResetPassError.unknown());
     }
   }
 }

@@ -1,19 +1,22 @@
 import 'package:revit_mobile/infrastructure/network/api_client.dart';
-import 'package:revit_mobile/src/auth/data/entities/auth_tokens_data.dart';
+import 'package:revit_mobile/src/auth/domain/models/auth_tokens_data.dart';
+import 'package:revit_mobile/src/auth/domain/models/errors/reset_pass_error.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/sign_up_errors.dart';
+import 'package:revit_mobile/src/auth/domain/models/request_reset_pass_credentials.dart';
+import 'package:revit_mobile/src/auth/domain/models/reset_pass_data.dart';
 import 'package:revit_mobile/src/auth/domain/models/sign_up_data.dart';
-import 'package:revit_mobile/src/auth/domain/models/user_credentials.dart';
+import 'package:revit_mobile/src/auth/domain/models/login_credentials.dart';
 
 class AuthService {
   AuthService(this._apiClient);
 
   final ApiClient _apiClient;
 
-  Future<AuthTokensData> login(UserCredentials credentials) async {
+  Future<AuthTokens> login(LoginCredentials credentials) async {
     final response = await _apiClient.post(
       '/auth/login',
       body: credentials.toJson(),
-      fromJson: (json) => AuthTokensData.fromJson(json),
+      fromJson: (json) => AuthTokens.fromJson(json),
     );
 
     return response.data;
@@ -26,5 +29,48 @@ class AuthService {
       fromJson: (json) => null,
       fromErrorJson: (json) => ConflictError.fromJson(json),
     );
+  }
+
+  Future<void> checkEmailAvailability(String email) async {
+    final _ = await _apiClient.get(
+      '/user/email-available',
+      fromJson: (_) => null,
+      queryParameters: {"email": email},
+    );
+  }
+
+  Future<void> checkNicknameAvailability(String nickname) async {
+    final _ = await _apiClient.get(
+      '/user/nickname-available',
+      fromJson: (_) => null,
+      queryParameters: {"nickname": nickname},
+    );
+  }
+
+  Future<void> requestResetPass(RequestResetPassCredentials credentials) async {
+    final _ = await _apiClient.post(
+      '/auth/password',
+      body: credentials.toJson(),
+      fromJson: (_) => null,
+    );
+  }
+
+  Future<void> resetPass(ResetPassData data) async {
+    final _ = await _apiClient.patch(
+      '/auth/password',
+      body: data.toJson(),
+      fromJson: (_) => null,
+      fromErrorJson: (json) => ResetPassError.fromJson(json),
+    );
+  }
+
+  Future<AuthTokens> refreshTokens(String refreshToken) async {
+    final response = await _apiClient.post(
+      '/auth/refresh',
+      body: null,
+      fromJson: (json) => AuthTokens.fromJson(json),
+    );
+
+    return response.data;
   }
 }

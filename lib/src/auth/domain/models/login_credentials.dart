@@ -1,5 +1,5 @@
-class UserCredentials {
-  UserCredentials({
+class LoginCredentials {
+  LoginCredentials({
     required this.identifierType,
     required this.identifier,
     required this.password,
