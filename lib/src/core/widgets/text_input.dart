@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+
+class TextInput extends StatelessWidget {
+  final TextEditingController? controller;
+  final String? labelText;
+  final String? hintText;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final String? errorMessage;
+  final String? initialValue;
+  final AutovalidateMode? autoValidateMode;
+  final bool readOnly;
+  final bool obscureText;
+  final void Function()? onTap;
+  final String? Function(String? value)? validator;
+  final ValueChanged<String>? onValueChanged;
+
+  const TextInput({
+    super.key,
+    this.controller,
+    this.onValueChanged,
+    this.readOnly = false,
+    this.autoValidateMode,
+    this.onTap,
+    this.validator,
+    this.errorMessage,
+    this.initialValue,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.obscureText = false,
+    this.labelText,
+    this.hintText,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Label(label: labelText),
+
+        SizedBox(height: MediaQuery.of(context).size.height * 0.01),
+
+        TextFormField(
+          autovalidateMode: autoValidateMode,
+          initialValue: initialValue,
+          onTap: onTap,
+          readOnly: readOnly,
+          controller: controller,
+          onChanged: onValueChanged,
+          decoration: InputDecoration(
+            hintText: hintText,
+            prefixIcon: prefixIcon,
+            suffixIcon: suffixIcon,
+            errorText: errorMessage,
+          ),
+          obscureText: obscureText,
+          validator: validator,
+        ),
+      ],
+    );
+  }
+}
+
+class _Label extends StatelessWidget {
+  const _Label({required this.label});
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final appTypography = Theme.of(context).textTheme;
+
+    return Visibility(
+      visible: label != null,
+      child: Text(label ?? '', style: appTypography.titleLarge),
+    );
+  }
+}

@@ -20,12 +20,15 @@ dependencies:
     sdk: flutter
   
   google_fonts: ^6.3.2
+  flutter_svg: ^2.2.2
   go_router: ^17.0.0
 
   dio: ^5.9.0
   get_it: ^9.0.5
   flutter_secure_storage: ^9.2.4
-  json_annotation: ^4.9.0
+
+  watch_it: ^2.1.1
+  flutter_screenutil: ^5.9.3
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +56,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/symbol-dark.svg
+    - assets/images/symbol-light.svg
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
