@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:revit_mobile/app/di/service_locator.dart';
+import 'package:revit_mobile/app/router/router.dart';
 import 'package:revit_mobile/app/themes/themes.dart';
 
 void main() {
-  setupServices();
-  runApp(const App());
+  runApp(ProviderScope(child: const App()));
 }
 
 class App extends StatelessWidget {
@@ -24,7 +23,7 @@ class App extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: ThemeMode.system,
-          routerConfig: di.get<GoRouter>(),
+          routerConfig: AppRouter.router,
           debugShowCheckedModeBanner: false,
         );
       },

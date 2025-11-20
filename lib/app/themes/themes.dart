@@ -33,11 +33,14 @@ class AppTheme {
         surface: Colors.white,
         onPrimary: Colors.white,
         error: AppColors.red500,
+        onError: Colors.white,
       ),
 
       inputDecorationTheme: inputDecorationLight,
       elevatedButtonTheme: elevatedButtonThemeLight,
       textButtonTheme: textButtonThemeLight,
+
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: Colors.white),
 
       extensions: [_lightAppTheme],
     );
@@ -61,6 +64,7 @@ class AppTheme {
         surface: Colors.black,
         onPrimary: Colors.white,
         error: AppColors.red600,
+        onError: Colors.white,
       ),
 
       inputDecorationTheme: inputDecorationDark,
@@ -142,7 +146,12 @@ class AppTheme {
 
   static final elevatedButtonThemeDark = ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.orange500,
+      backgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.disabled)) {
+          return AppColors.grey700;
+        }
+        return AppColors.orange500;
+      }),
       foregroundColor: Colors.white,
       textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
       disabledBackgroundColor: AppColors.grey700,
@@ -156,7 +165,12 @@ class AppTheme {
 
   static final elevatedButtonThemeLight = ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.orange500,
+      backgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.disabled)) {
+          return AppColors.grey300;
+        }
+        return AppColors.orange500;
+      }),
       foregroundColor: Colors.white,
       textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
       disabledBackgroundColor: AppColors.grey300,

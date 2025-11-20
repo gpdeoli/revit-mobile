@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:revit_mobile/app/di/providers.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
-import 'package:revit_mobile/src/core/widgets/text_input.dart';
-import 'package:watch_it/watch_it.dart';
+import 'package:revit_mobile/src/auth/presentation/login/widgets/login_form.dart';
 
-class LoginPage extends WatchingWidget {
+class LoginPage extends ConsumerWidget {
   const LoginPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.read(loginViewModelProvider.notifier);
+
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final typography = Theme.of(context).textTheme;
+
+    final logoAssetPath = isDarkMode
+        ? 'assets/images/symbol-dark.svg'
+        : 'assets/images/symbol-dark.svg';
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -22,21 +30,14 @@ class LoginPage extends WatchingWidget {
           children: [
             SizedBox(height: (kToolbarHeight * 2).h),
 
-            SvgPicture.asset('assets/images/symbol-light.svg', height: 160.h),
+            SvgPicture.asset(logoAssetPath, height: 160.h),
 
             Align(
               alignment: Alignment.centerLeft,
               child: Text("Login", style: typography.labelLarge),
             ),
 
-            _Inputs(),
-            _ForgotPasswordButton(),
-
-            SizedBox(
-              width: double.infinity,
-              height: 50.h,
-              child: ElevatedButton(onPressed: () {}, child: Text("Entrar")),
-            ),
+            LoginForm(vm: vm),
 
             SizedBox(height: 2.h),
 
@@ -45,40 +46,6 @@ class LoginPage extends WatchingWidget {
 
             _RegisterTextButton(onTap: () {}),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Inputs extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      spacing: 10.h,
-      children: [
-        TextInput(hintText: "Email"),
-        TextInput(
-          hintText: "Senha",
-          suffixIcon: Icon(Icons.visibility_off_outlined),
-        ),
-      ],
-    );
-  }
-}
-
-class _ForgotPasswordButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final typography = Theme.of(context).textTheme;
-
-    return Align(
-      alignment: Alignment.centerRight,
-      child: TextButton(
-        onPressed: () {},
-        child: Text(
-          "Esqueci minha senha",
-          style: typography.labelMedium!.copyWith(color: AppColors.grey200),
         ),
       ),
     );
