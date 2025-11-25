@@ -3,14 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTypography {
-  static final h1 = GoogleFonts.inter(
-    fontSize: 32.sp,
-    fontWeight: FontWeight.w700,
+  static final titleLarge = GoogleFonts.inter(
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w600,
   );
 
-  static final h3 = GoogleFonts.inter(
-    fontSize: 24.sp,
+  static final labelMedium = GoogleFonts.inter(
     fontWeight: FontWeight.w600,
+    fontSize: 14.sp
   );
 
   static final regularText = GoogleFonts.inter(
@@ -22,6 +22,7 @@ class AppTypography {
     fontWeight: FontWeight.w600,
     fontSize: 20.sp,
   );
+
   static final textButtonText = GoogleFonts.inter(
     fontWeight: FontWeight.w500,
     fontSize: 14.sp,

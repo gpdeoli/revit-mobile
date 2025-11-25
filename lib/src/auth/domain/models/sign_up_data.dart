@@ -1,9 +1,9 @@
 class SignUpData {
   const SignUpData({
-    required this.name,
-    required this.nickname,
-    required this.email,
-    required this.password,
+    this.name = '',
+    this.nickname = '',
+    this.email = '',
+    this.password = '',
     this.birthdate,
   });
 
@@ -21,5 +21,21 @@ class SignUpData {
       "password": email,
       "birthdate": birthdate,
     };
+  }
+
+  SignUpData copyWith({
+    String? name,
+    String? nickname,
+    String? email,
+    String? password,
+    String? birthdate,
+  }) {
+    return SignUpData(
+      name: name ?? this.name,
+      nickname: nickname ?? this.nickname,
+      email: email ?? this.email,
+      password: password ?? this.password,
+      birthdate: birthdate
+    );
   }
 }

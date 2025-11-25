@@ -20,6 +20,9 @@ dependencies:
   dio: ^5.9.0
   flutter_secure_storage: ^9.2.4
 
+  intl: ^0.20.2
+  flutter_multi_formatter: ^2.13.10
+
   flutter_screenutil: ^5.9.3
   flutter_riverpod: ^3.0.3
 

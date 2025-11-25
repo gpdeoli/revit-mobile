@@ -5,24 +5,31 @@ import 'package:revit_mobile/app/themes/theme_extension.dart';
 import 'package:revit_mobile/app/themes/typography.dart';
 
 class AppTheme {
-  static const AppThemeExtension _lightAppTheme = AppThemeExtension(
-    userPinColor: AppColors.red500,
-    eventPinColor: AppColors.mainYellow,
+  static final AppThemeExtension _lightAppTheme = AppThemeExtension(
+    stepCounterTextColor: AppColors.grey900,
+    activeCircleStepColor: AppColors.grey500,
+    circleStepColor: AppColors.grey300,
+
+    elevatedButtonText: AppTypography.elevatedButtonText,
+    textButtonText: AppTypography.textButtonText,
   );
 
-  static const AppThemeExtension _darkAppTheme = AppThemeExtension(
-    userPinColor: AppColors.red500,
-    eventPinColor: AppColors.mainYellow,
+  static final AppThemeExtension _darkAppTheme = AppThemeExtension(
+    stepCounterTextColor: AppColors.grey200,
+    activeCircleStepColor: AppColors.grey200,
+    circleStepColor: AppColors.grey750,
+
+    elevatedButtonText: AppTypography.elevatedButtonText,
+    textButtonText: AppTypography.textButtonText,
   );
 
   static ThemeData get light {
     return ThemeData(
       textTheme: TextTheme(
-        headlineLarge: AppTypography.h1,
-        titleLarge: AppTypography.h3,
+        titleLarge: AppTypography.titleLarge,
         bodyMedium: AppTypography.regularText,
         labelLarge: AppTypography.elevatedButtonText,
-        labelMedium: AppTypography.textButtonText,
+        labelMedium: AppTypography.labelMedium,
       ),
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.lightBackgroundColor,
@@ -31,9 +38,14 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: AppColors.orange500,
         surface: Colors.white,
+        onSurface: AppColors.grey900,
         onPrimary: Colors.white,
         error: AppColors.red500,
         onError: Colors.white,
+      ),
+
+      appBarTheme: AppBarThemeData(
+        backgroundColor: Colors.transparent,
       ),
 
       inputDecorationTheme: inputDecorationLight,
@@ -49,11 +61,10 @@ class AppTheme {
   static ThemeData get dark {
     return ThemeData(
       textTheme: TextTheme(
-        headlineLarge: AppTypography.h1,
-        titleLarge: AppTypography.h3,
+        titleLarge: AppTypography.titleLarge,
         bodyMedium: AppTypography.regularText,
         labelLarge: AppTypography.elevatedButtonText,
-        labelMedium: AppTypography.textButtonText,
+        labelMedium: AppTypography.labelMedium,
       ),
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.darkBackgroundColor,
@@ -61,10 +72,16 @@ class AppTheme {
 
       colorScheme: const ColorScheme.dark(
         primary: AppColors.orange500,
-        surface: Colors.black,
+        surface: AppColors.darkBackgroundColor,
+        onSurface: Colors.white,
         onPrimary: Colors.white,
         error: AppColors.red600,
         onError: Colors.white,
+      ),
+
+      appBarTheme: AppBarThemeData(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent
       ),
 
       inputDecorationTheme: inputDecorationDark,
@@ -103,7 +120,7 @@ class AppTheme {
       borderRadius: BorderRadius.circular(12.r),
       borderSide: BorderSide(color: AppColors.red500, style: BorderStyle.solid),
     ),
-    hintStyle: AppTypography.hint.copyWith(color: AppColors.grey700),
+    hintStyle: AppTypography.hint.copyWith(color: AppColors.grey200),
   );
 
   static final inputDecorationDark = InputDecorationTheme(
@@ -141,20 +158,20 @@ class AppTheme {
       borderRadius: BorderRadius.circular(12.r),
       borderSide: BorderSide(color: AppColors.red600, style: BorderStyle.none),
     ),
-    hintStyle: AppTypography.hint.copyWith(color: AppColors.grey100),
+    hintStyle: AppTypography.hint.copyWith(color: AppColors.grey500),
   );
 
   static final elevatedButtonThemeDark = ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: WidgetStateColor.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {
-          return AppColors.grey700;
+          return AppColors.grey600;
         }
         return AppColors.orange500;
       }),
       foregroundColor: Colors.white,
       textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
-      disabledBackgroundColor: AppColors.grey700,
+      disabledBackgroundColor: AppColors.grey600,
       disabledForegroundColor: Colors.white,
       alignment: Alignment.center,
       shape: RoundedRectangleBorder(

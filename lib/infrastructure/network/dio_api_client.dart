@@ -1,10 +1,13 @@
 import 'package:dio/dio.dart' as dio;
 import 'package:revit_mobile/infrastructure/network/api_client.dart';
+import 'package:revit_mobile/infrastructure/network/auth_interceptor.dart';
 import 'package:revit_mobile/infrastructure/network/request_exception.dart';
 import 'package:revit_mobile/infrastructure/network/response.dart';
 
 class DioApiClient extends ApiClient {
-  DioApiClient(this._dio);
+  DioApiClient(this._dio, {required AuthInterceptor authInterceptor}) {
+    _dio.interceptors.add(authInterceptor);
+  }
 
   final dio.Dio _dio;
 

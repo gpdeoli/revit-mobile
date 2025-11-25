@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class TextInput extends StatelessWidget {
   final TextEditingController? controller;
@@ -14,6 +15,7 @@ class TextInput extends StatelessWidget {
   final void Function()? onTap;
   final String? Function(String? value)? validator;
   final ValueChanged<String>? onValueChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   const TextInput({
     super.key,
@@ -30,6 +32,7 @@ class TextInput extends StatelessWidget {
     this.obscureText = false,
     this.labelText,
     this.hintText,
+    this.inputFormatters
   });
 
   @override
@@ -56,6 +59,7 @@ class TextInput extends StatelessWidget {
           ),
           obscureText: obscureText,
           validator: validator,
+          inputFormatters: inputFormatters,
         ),
       ],
     );

@@ -1,8 +1,10 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/di/providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
+import 'package:revit_mobile/src/auth/domain/models/errors/login_errors.dart';
 import 'package:revit_mobile/src/auth/domain/models/login_credentials.dart';
 import 'package:revit_mobile/src/auth/domain/repositories/auth_repository.dart';
 import 'package:revit_mobile/src/auth/presentation/login/login_state.dart';
@@ -21,6 +23,7 @@ class LoginViewModel extends Notifier<LoginState> {
 
   Future<void> login() async {
     _setLoading(true);
+    _setLoginError(null);
 
     final isEmail = EmailValidator.validate(state.identifier);
     final identifierType = isEmail
@@ -38,12 +41,16 @@ class LoginViewModel extends Notifier<LoginState> {
 
     result.when(
       success: (_) => _router.go(Routes.home),
-      failure: (error) => state = state.copyWith(loginError: error),
+      failure: (error) => _setLoginError(error),
     );
   }
 
   void _setLoading(bool value) {
     state = state.copyWith(isLoading: value);
+  }
+
+  void _setLoginError(LoginErrors? error) {
+    state = state.copyWith(loginError: error);
   }
 
   void setIdentifier(String? value) {
@@ -79,4 +86,6 @@ class LoginViewModel extends Notifier<LoginState> {
     }
     return null;
   }
+
+  void goToRegister() => _router.push(Routes.registerName);
 }

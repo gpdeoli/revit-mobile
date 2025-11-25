@@ -2,18 +2,37 @@ import 'package:flutter/material.dart';
 
 class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   const AppThemeExtension({
-    required this.userPinColor,
-    required this.eventPinColor,
+    required this.stepCounterTextColor,
+    required this.activeCircleStepColor,
+    required this.circleStepColor,
+
+    required this.elevatedButtonText,
+    required this.textButtonText,
   });
 
-  final Color? userPinColor;
-  final Color? eventPinColor;
+  final Color? stepCounterTextColor;
+  final Color? activeCircleStepColor;
+  final Color? circleStepColor;
+
+  final TextStyle? elevatedButtonText;
+  final TextStyle? textButtonText;
 
   @override
-  AppThemeExtension copyWith({Color? userPinColor, Color? eventPinColor}) {
+  AppThemeExtension copyWith({
+    Color? stepCounterTextColor,
+    Color? activeCircleStepColor,
+    Color? circleStepColor,
+
+    TextStyle? elevatedButtonText,
+    TextStyle? textButtonText,
+  }) {
     return AppThemeExtension(
-      userPinColor: userPinColor,
-      eventPinColor: eventPinColor,
+      stepCounterTextColor: stepCounterTextColor,
+      activeCircleStepColor: activeCircleStepColor,
+      circleStepColor: circleStepColor,
+
+      elevatedButtonText: elevatedButtonText,
+      textButtonText: textButtonText,
     );
   }
 
@@ -26,8 +45,12 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       return this;
     }
     return AppThemeExtension(
-      userPinColor: userPinColor,
-      eventPinColor: eventPinColor,
+      stepCounterTextColor: stepCounterTextColor,
+      activeCircleStepColor: activeCircleStepColor,
+      circleStepColor: circleStepColor,
+
+      elevatedButtonText: elevatedButtonText,
+      textButtonText: textButtonText,
     );
   }
 }

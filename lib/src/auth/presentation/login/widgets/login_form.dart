@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:revit_mobile/app/di/providers.dart';
+import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/login_errors.dart';
 import 'package:revit_mobile/src/auth/presentation/login/login_viewmodel.dart';

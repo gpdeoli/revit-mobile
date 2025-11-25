@@ -33,7 +33,7 @@ class AuthService {
 
   Future<void> checkEmailAvailability(String email) async {
     final _ = await _apiClient.get(
-      '/user/email-available',
+      '/auth/email-available',
       fromJson: (_) => null,
       queryParameters: {"email": email},
     );
@@ -41,7 +41,7 @@ class AuthService {
 
   Future<void> checkNicknameAvailability(String nickname) async {
     final _ = await _apiClient.get(
-      '/user/nickname-available',
+      '/auth/nickname-available',
       fromJson: (_) => null,
       queryParameters: {"nickname": nickname},
     );

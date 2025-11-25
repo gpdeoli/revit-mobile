@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:revit_mobile/app/di/providers.dart';
+import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
+import 'package:revit_mobile/app/themes/theme_extension.dart';
 import 'package:revit_mobile/src/auth/presentation/login/widgets/login_form.dart';
 
 class LoginPage extends ConsumerWidget {
@@ -18,7 +19,7 @@ class LoginPage extends ConsumerWidget {
 
     final logoAssetPath = isDarkMode
         ? 'assets/images/symbol-dark.svg'
-        : 'assets/images/symbol-dark.svg';
+        : 'assets/images/symbol-light.svg';
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -34,7 +35,7 @@ class LoginPage extends ConsumerWidget {
 
             Align(
               alignment: Alignment.centerLeft,
-              child: Text("Login", style: typography.labelLarge),
+              child: Text("Login", style: typography.titleLarge),
             ),
 
             LoginForm(vm: vm),
@@ -44,7 +45,7 @@ class LoginPage extends ConsumerWidget {
             const Divider(color: AppColors.grey300, thickness: 0.4),
             SizedBox(height: 2.h),
 
-            _RegisterTextButton(onTap: () {}),
+            _RegisterTextButton(onTap: vm.goToRegister),
           ],
         ),
       ),
@@ -59,18 +60,19 @@ class _RegisterTextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final typography = Theme.of(context).textTheme;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final themeExtension = Theme.of(context).extension<AppThemeExtension>();
 
     return GestureDetector(
       onTap: onTap,
       child: RichText(
         text: TextSpan(
           text: 'Não possui conta? ',
-          style: typography.labelMedium,
+          style: themeExtension?.textButtonText?.copyWith(color: onSurface),
           children: [
             TextSpan(
               text: 'Cadastre-se',
-              style: typography.labelMedium!.copyWith(
+              style: themeExtension?.textButtonText!.copyWith(
                 color: AppColors.orange500,
               ),
             ),
