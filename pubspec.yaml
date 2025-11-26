@@ -26,6 +26,8 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_riverpod: ^3.0.3
 
+  flutter_native_splash: ^2.4.7
+
   email_validator: ^3.0.0
 
 dev_dependencies:
@@ -46,6 +48,11 @@ flutter:
   assets:
     - assets/images/symbol-dark.svg
     - assets/images/symbol-light.svg
+    - assets/images/symbol-light-1024.png
+    - assets/images/symbol-dark-1024.png
+
+    - assets/images/symbol-dark-960.png
+    - assets/images/symbol-light-960.png
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

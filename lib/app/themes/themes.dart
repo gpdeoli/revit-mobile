@@ -44,9 +44,7 @@ class AppTheme {
         onError: Colors.white,
       ),
 
-      appBarTheme: AppBarThemeData(
-        backgroundColor: Colors.transparent,
-      ),
+      appBarTheme: AppBarThemeData(backgroundColor: Colors.transparent),
 
       inputDecorationTheme: inputDecorationLight,
       elevatedButtonTheme: elevatedButtonThemeLight,
@@ -81,7 +79,7 @@ class AppTheme {
 
       appBarTheme: AppBarThemeData(
         backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent
+        surfaceTintColor: Colors.transparent,
       ),
 
       inputDecorationTheme: inputDecorationDark,

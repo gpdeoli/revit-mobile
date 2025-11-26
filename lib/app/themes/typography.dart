@@ -10,7 +10,7 @@ class AppTypography {
 
   static final labelMedium = GoogleFonts.inter(
     fontWeight: FontWeight.w600,
-    fontSize: 14.sp
+    fontSize: 14.sp,
   );
 
   static final regularText = GoogleFonts.inter(
