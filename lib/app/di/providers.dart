@@ -6,7 +6,7 @@ import 'package:revit_mobile/app/router/router.dart';
 import 'package:revit_mobile/infrastructure/network/api_client.dart';
 import 'package:revit_mobile/infrastructure/network/auth_interceptor.dart';
 import 'package:revit_mobile/infrastructure/network/dio_api_client.dart';
-import 'package:revit_mobile/src/core/datasource/secure_storage.dart';
+import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 
 final goRouterProvider = Provider<GoRouter>((ref) => AppRouter.router);
 
@@ -21,7 +21,10 @@ final _authInterceptorProvider = Provider<AuthInterceptor>(
 );
 
 final apiClientProvider = Provider<ApiClient>(
-  (ref) => DioApiClient(ref.read(_dioProvider), authInterceptor: ref.read(_authInterceptorProvider)),
+  (ref) => DioApiClient(
+    ref.read(_dioProvider),
+    authInterceptor: ref.read(_authInterceptorProvider),
+  ),
 );
 
 final _fssProvider = Provider<FlutterSecureStorage>(

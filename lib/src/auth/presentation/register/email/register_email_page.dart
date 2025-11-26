@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
 import 'package:revit_mobile/src/auth/presentation/register/widgets/step_counter.dart';
-import 'package:revit_mobile/src/core/widgets/text_input.dart';
+import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
 class RegisterEmailPage extends ConsumerWidget {
   RegisterEmailPage({super.key});
@@ -55,7 +55,7 @@ class RegisterEmailPage extends ConsumerWidget {
                     state.isChecking,
                     state.isFormValid,
                     colorScheme.onSurface,
-                    () => vm.setEmail(null)
+                    () => vm.setEmail(null),
                   ),
                 ),
 
@@ -80,11 +80,17 @@ class RegisterEmailPage extends ConsumerWidget {
   void _nextPage(BuildContext context) {
     final isFormOk = _formKey.currentState?.validate() ?? false;
     if (isFormOk) {
-      context.push(Routes.registerNickname);
+      context.push(Routes.registerBirthdate);
     }
   }
 
-  Widget? _displaySuffixIcon(String? error, bool isLoading, bool isFormValid, Color? cpiColor, VoidCallback onClose) {
+  Widget? _displaySuffixIcon(
+    String? error,
+    bool isLoading,
+    bool isFormValid,
+    Color? cpiColor,
+    VoidCallback onClose,
+  ) {
     if (!isLoading && error == null && isFormValid == true) {
       return Icon(Icons.check);
     }

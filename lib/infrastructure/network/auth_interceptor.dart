@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:revit_mobile/src/auth/domain/models/auth_tokens_data.dart';
-import 'package:revit_mobile/src/core/datasource/secure_storage.dart';
+import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 
 class AuthInterceptor extends Interceptor {
   AuthInterceptor(this._secureStorage, this._dio);

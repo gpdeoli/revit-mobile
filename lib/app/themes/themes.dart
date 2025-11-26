@@ -46,6 +46,15 @@ class AppTheme {
 
       appBarTheme: AppBarThemeData(backgroundColor: Colors.transparent),
 
+      datePickerTheme: DatePickerThemeData(
+        confirmButtonStyle: TextButton.styleFrom(
+          foregroundColor: AppColors.orange500,
+        ),
+        cancelButtonStyle: TextButton.styleFrom(
+          foregroundColor: AppColors.orange500,
+        ),
+      ),
+
       inputDecorationTheme: inputDecorationLight,
       elevatedButtonTheme: elevatedButtonThemeLight,
       textButtonTheme: textButtonThemeLight,
@@ -80,6 +89,15 @@ class AppTheme {
       appBarTheme: AppBarThemeData(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
+      ),
+
+      datePickerTheme: DatePickerThemeData(
+        confirmButtonStyle: TextButton.styleFrom(
+          foregroundColor: AppColors.orange500,
+        ),
+        cancelButtonStyle: TextButton.styleFrom(
+          foregroundColor: AppColors.orange500,
+        ),
       ),
 
       inputDecorationTheme: inputDecorationDark,

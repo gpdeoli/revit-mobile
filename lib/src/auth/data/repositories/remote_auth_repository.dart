@@ -10,7 +10,7 @@ import 'package:revit_mobile/src/auth/domain/models/sign_up_data.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/sign_up_errors.dart';
 import 'package:revit_mobile/src/auth/domain/models/login_credentials.dart';
 import 'package:revit_mobile/src/auth/domain/repositories/auth_repository.dart';
-import 'package:revit_mobile/src/core/datasource/secure_storage.dart';
+import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 import 'package:revit_mobile/src/utils/result.dart';
 
 class RemoAuthRepository extends IAuthRepository {

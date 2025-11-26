@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
 import 'package:revit_mobile/src/auth/presentation/register/widgets/step_counter.dart';
-import 'package:revit_mobile/src/core/widgets/text_input.dart';
+import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
 class RegisterNicknamePage extends ConsumerWidget {
   RegisterNicknamePage({super.key});
@@ -71,7 +71,7 @@ class RegisterNicknamePage extends ConsumerWidget {
                     state.isChecking,
                     state.isFormValid,
                     colorScheme.onSurface,
-                    () => vm.setNickname(null)
+                    () => vm.setNickname(null),
                   ),
                 ),
 
@@ -100,7 +100,13 @@ class RegisterNicknamePage extends ConsumerWidget {
     }
   }
 
-  Widget? _displaySuffixIcon(String? error, bool isLoading, bool isFormValid, Color? cpiColor, VoidCallback onClose) {
+  Widget? _displaySuffixIcon(
+    String? error,
+    bool isLoading,
+    bool isFormValid,
+    Color? cpiColor,
+    VoidCallback onClose,
+  ) {
     if (!isLoading && error == null && isFormValid == true) {
       return Icon(Icons.check);
     }

@@ -5,8 +5,8 @@ import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/login_errors.dart';
 import 'package:revit_mobile/src/auth/presentation/login/login_viewmodel.dart';
-import 'package:revit_mobile/src/core/widgets/custom_snackbar.dart';
-import 'package:revit_mobile/src/core/widgets/text_input.dart';
+import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
+import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
 class LoginForm extends ConsumerWidget {
   LoginForm({super.key, required this.vm});

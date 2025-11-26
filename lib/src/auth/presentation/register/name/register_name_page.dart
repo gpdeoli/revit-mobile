@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
 import 'package:revit_mobile/src/auth/presentation/register/widgets/step_counter.dart';
-import 'package:revit_mobile/src/core/widgets/text_input.dart';
+import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
 class RegisterNamePage extends ConsumerWidget {
   RegisterNamePage({super.key});

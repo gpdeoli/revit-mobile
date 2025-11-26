@@ -11,12 +11,11 @@ class RegisterBirthdateViewModel extends Notifier<RegisterBirthdateState> {
 
   String? validateBirthdate(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Insira uma data';
+      return null;
     }
 
-    final regex = RegExp(r'^(\d{2})-(\d{2})-(\d{4})$');
-
-    if (!regex.hasMatch(value)) return "Formato inválido";
+    final dateRegex = RegExp(r'^(\d{2})-(\d{2})-(\d{4})$');
+    if (!dateRegex.hasMatch(value)) return "Formato inválido";
 
     final parts = value.split('-');
     final day = int.tryParse(parts[0]) ?? 0;

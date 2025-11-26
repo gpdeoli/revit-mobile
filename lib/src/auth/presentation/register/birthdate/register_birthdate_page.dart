@@ -6,8 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
+import 'package:revit_mobile/src/auth/presentation/register/birthdate/register_birthdate_viewmodel.dart';
 import 'package:revit_mobile/src/auth/presentation/register/widgets/step_counter.dart';
-import 'package:revit_mobile/src/core/widgets/text_input.dart';
+import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
 class RegisterBirthdatePage extends ConsumerWidget {
   RegisterBirthdatePage({super.key});
@@ -45,21 +46,26 @@ class RegisterBirthdatePage extends ConsumerWidget {
               spacing: 20.h,
               children: [
                 TextInput(
-                  hintText: "00/00/0000",
+                  hintText: "00-00-0000",
                   prefixIcon: IconButton(
                     onPressed: () {
                       _setBirthdate(
                         context,
                         DateTime.tryParse(state.birthdate ?? ''),
+                        vm,
                       );
-                      vm.setBirthdate(_dateController.text);
                     },
                     icon: Icon(Icons.calendar_today_outlined),
                   ),
                   onValueChanged: vm.setBirthdate,
                   controller: _dateController,
                   validator: vm.validateBirthdate,
-                  inputFormatters: [MaskedInputFormatter('00-00-0000')],
+                  inputFormatters: [
+                    MaskedInputFormatter(
+                      '00-00-0000',
+                      allowedCharMatcher: RegExp(r'[0-9]'),
+                    ),
+                  ],
                 ),
                 SizedBox(
                   width: double.infinity,
@@ -86,7 +92,11 @@ class RegisterBirthdatePage extends ConsumerWidget {
     }
   }
 
-  void _setBirthdate(BuildContext context, DateTime? initialDate) async {
+  void _setBirthdate(
+    BuildContext context,
+    DateTime? initialDate,
+    RegisterBirthdateViewModel vm,
+  ) async {
     final datePicked = await showDatePicker(
       context: context,
       initialDate: initialDate,
@@ -95,6 +105,7 @@ class RegisterBirthdatePage extends ConsumerWidget {
     );
     if (datePicked != null) {
       _dateController.text = DateFormat('dd-MM-yyyy').format(datePicked);
+      vm.setBirthdate(_dateController.text);
     }
   }
 }
