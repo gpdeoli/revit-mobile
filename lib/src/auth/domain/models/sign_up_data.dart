@@ -18,7 +18,7 @@ class SignUpData {
       "name": name,
       "nickname": nickname,
       "email": email,
-      "password": email,
+      "password": password,
       "birthdate": birthdate,
     };
   }
@@ -35,7 +35,7 @@ class SignUpData {
       nickname: nickname ?? this.nickname,
       email: email ?? this.email,
       password: password ?? this.password,
-      birthdate: birthdate
+      birthdate: birthdate,
     );
   }
 }

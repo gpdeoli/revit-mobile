@@ -10,14 +10,34 @@ import 'package:revit_mobile/src/auth/presentation/register/birthdate/register_b
 import 'package:revit_mobile/src/auth/presentation/register/widgets/step_counter.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
-class RegisterBirthdatePage extends ConsumerWidget {
-  RegisterBirthdatePage({super.key});
+class RegisterBirthdatePage extends ConsumerStatefulWidget {
+  const RegisterBirthdatePage({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _RegisterBirthdateState();
+}
+
+class _RegisterBirthdateState extends ConsumerState<RegisterBirthdatePage> {
   final TextEditingController _dateController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    final initial = ref.read(registerBirthdateVMProvider).birthdate ?? '';
+    _dateController.text = initial;
+  }
+
+  @override
+  void dispose() {
+    _dateController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final vm = ref.read(registerBirthdateVMProvider.notifier);
     final state = ref.watch(registerBirthdateVMProvider);
 
@@ -32,7 +52,7 @@ class RegisterBirthdatePage extends ConsumerWidget {
         children: [
           SizedBox(height: kToolbarHeight),
 
-          StepCounter(step: 3, totalSteps: 5),
+          StepCounter(step: 4, totalSteps: 5),
 
           SizedBox(height: 140.h),
           Align(

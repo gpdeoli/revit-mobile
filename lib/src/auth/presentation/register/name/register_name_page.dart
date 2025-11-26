@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
+import 'package:revit_mobile/src/auth/presentation/register/name/register_name_viewmodel.dart';
 import 'package:revit_mobile/src/auth/presentation/register/widgets/step_counter.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
@@ -55,12 +56,7 @@ class RegisterNamePage extends ConsumerWidget {
                   height: 50.h,
                   child: ElevatedButton(
                     onPressed: isButtonEnabled
-                        ? () => _nextPage(
-                            context,
-                            () => vm.nextPage(
-                              () => context.push(Routes.registerNickname),
-                            ),
-                          )
+                        ? () => _nextPage(context, vm)
                         : null,
                     child: Text("Continuar"),
                   ),
@@ -73,10 +69,10 @@ class RegisterNamePage extends ConsumerWidget {
     );
   }
 
-  void _nextPage(BuildContext context, VoidCallback redirect) {
+  void _nextPage(BuildContext context, RegisterNameViewModel vm) {
     final isFormOk = _formKey.currentState?.validate() ?? false;
     if (isFormOk) {
-      redirect();
+      vm.nextPage(() => context.push(Routes.registerNickname));
     }
   }
 }

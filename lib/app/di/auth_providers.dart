@@ -12,6 +12,8 @@ import 'package:revit_mobile/src/auth/presentation/register/email/register_email
 import 'package:revit_mobile/src/auth/presentation/register/name/register_name_viewmodel.dart';
 import 'package:revit_mobile/src/auth/presentation/register/nickname/register_nickname_state.dart';
 import 'package:revit_mobile/src/auth/presentation/register/nickname/register_nickname_viewmodel.dart';
+import 'package:revit_mobile/src/auth/presentation/register/password/register_password_viewmodel.dart';
+import 'package:revit_mobile/src/auth/presentation/register/password/register_password_state.dart';
 import 'package:revit_mobile/src/auth/presentation/register/register_state.dart';
 
 final _authServiceProvider = Provider<AuthService>(
@@ -49,3 +51,8 @@ final registerBirthdateVMProvider =
       RegisterBirthdateViewModel,
       RegisterBirthdateState
     >(RegisterBirthdateViewModel.new);
+final registerPasswordVMProvider =
+    NotifierProvider.autoDispose<
+      RegisterPasswordViewModel,
+      RegisterPasswordState
+    >(RegisterPasswordViewModel.new);

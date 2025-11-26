@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/src/auth/presentation/register/birthdate/register_birthdate_state.dart';
 
@@ -47,6 +48,15 @@ class RegisterBirthdateViewModel extends Notifier<RegisterBirthdateState> {
       return;
     }
 
-    state = state.copyWith(isFormValid: true);
+    try {
+      final parsed = DateFormat('dd-MM-yyyy').parseStrict(birthdate!);
+
+      final formatted = DateFormat('yyyy-MM-dd').format(parsed);
+
+      _registerState.birthdate = formatted;
+      state = state.copyWith(isFormValid: true);
+    } catch (_) {
+      state = state.copyWith(isFormValid: false);
+    }
   }
 }

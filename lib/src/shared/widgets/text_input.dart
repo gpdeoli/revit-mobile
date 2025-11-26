@@ -32,7 +32,7 @@ class TextInput extends StatelessWidget {
     this.obscureText = false,
     this.labelText,
     this.hintText,
-    this.inputFormatters
+    this.inputFormatters,
   });
 
   @override
