@@ -10,8 +10,10 @@ class TextInput extends StatelessWidget {
   final String? errorMessage;
   final String? initialValue;
   final AutovalidateMode? autoValidateMode;
+  final FocusNode? focusNode;
   final bool readOnly;
   final bool obscureText;
+  final bool labelLarge;
   final void Function()? onTap;
   final String? Function(String? value)? validator;
   final ValueChanged<String>? onValueChanged;
@@ -30,6 +32,8 @@ class TextInput extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.obscureText = false,
+    this.labelLarge = false,
+    this.focusNode,
     this.labelText,
     this.hintText,
     this.inputFormatters,
@@ -40,11 +44,12 @@ class TextInput extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Label(label: labelText),
+        _Label(label: labelText, labelLarge: labelLarge),
 
         SizedBox(height: MediaQuery.of(context).size.height * 0.01),
 
         TextFormField(
+          focusNode: focusNode,
           autovalidateMode: autoValidateMode,
           initialValue: initialValue,
           onTap: onTap,
@@ -67,8 +72,10 @@ class TextInput extends StatelessWidget {
 }
 
 class _Label extends StatelessWidget {
-  const _Label({required this.label});
   final String? label;
+  final bool labelLarge;
+
+  const _Label({required this.label, required this.labelLarge});
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +83,10 @@ class _Label extends StatelessWidget {
 
     return Visibility(
       visible: label != null,
-      child: Text(label ?? '', style: appTypography.titleLarge),
+      child: Text(
+        label ?? '',
+        style: labelLarge ? appTypography.labelLarge : appTypography.bodyLarge,
+      ),
     );
   }
 }

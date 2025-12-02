@@ -1,0 +1,1 @@
+enum GetCitiesError { unknown, serverError }

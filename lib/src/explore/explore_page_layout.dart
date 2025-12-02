@@ -3,11 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revit_mobile/src/explore/widgets/app_bar.dart';
 import 'package:revit_mobile/src/explore/widgets/tabs.dart';
+import 'package:revit_mobile/src/group/presentation/widgets/group_filters_bottom_sheet.dart';
 
 class ExplorePageLayout extends ConsumerWidget {
   const ExplorePageLayout({super.key, required this.child});
 
   final Widget child;
+
+  void _showFiltersBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => GroupFiltersBottomSheet(),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -15,7 +27,7 @@ class ExplorePageLayout extends ConsumerWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         children: [
-          ExploreAppBar(onIconPressed: () {}),
+          ExploreAppBar(onIconPressed: () => _showFiltersBottomSheet(context)),
           SizedBox(height: 18.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),

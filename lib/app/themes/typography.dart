@@ -20,7 +20,7 @@ class AppTypography {
 
   static final elevatedButtonText = GoogleFonts.inter(
     fontWeight: FontWeight.w600,
-    fontSize: 20.sp,
+    fontSize: 18.sp,
   );
 
   static final textButtonText = GoogleFonts.inter(

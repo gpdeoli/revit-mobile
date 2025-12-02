@@ -6,6 +6,9 @@ import 'package:revit_mobile/app/router/router.dart';
 import 'package:revit_mobile/infrastructure/network/api_client.dart';
 import 'package:revit_mobile/infrastructure/network/auth_interceptor.dart';
 import 'package:revit_mobile/infrastructure/network/dio_api_client.dart';
+import 'package:revit_mobile/src/city/data/datasource/city_service.dart';
+import 'package:revit_mobile/src/city/data/repositories/remote_city_repository.dart';
+import 'package:revit_mobile/src/city/domain/repositories/city_repository.dart';
 import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 
 final routerProvider = Provider<GoRouter>((ref) => AppRouter.router);
@@ -32,4 +35,11 @@ final _fssProvider = Provider<FlutterSecureStorage>(
 );
 final secureStorageProvider = Provider<SecureStorage>(
   (ref) => SecureStorage(ref.read(_fssProvider)),
+);
+
+final cityServiceProvider = Provider<CityService>(
+  (ref) => CityService(ref.read(apiClientProvider)),
+);
+final cityRepositoryProvider = Provider<ICityRepository>(
+  (ref) => RemoteCityRepository(ref.read(cityServiceProvider)),
 );

@@ -74,6 +74,7 @@ class AppTheme {
 
       inputDecorationTheme: inputDecorationLight,
       elevatedButtonTheme: elevatedButtonThemeLight,
+      outlinedButtonTheme: outlinedButtonThemeLight,
       textButtonTheme: textButtonThemeLight,
 
       bottomNavigationBarTheme: bottomNavBarItemLight,
@@ -125,6 +126,7 @@ class AppTheme {
       inputDecorationTheme: inputDecorationDark,
       elevatedButtonTheme: elevatedButtonThemeDark,
       textButtonTheme: textButtonThemeDark,
+      outlinedButtonTheme: outlinedButtonThemeDark,
 
       bottomNavigationBarTheme: bottomNavBarItemDark,
 
@@ -253,6 +255,28 @@ class AppTheme {
       foregroundColor: Colors.white,
       textStyle: AppTypography.textButtonText.copyWith(
         color: AppColors.grey900,
+      ),
+    ),
+  );
+
+  static final outlinedButtonThemeLight = OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      foregroundColor: AppColors.grey900,
+      textStyle: AppTypography.elevatedButtonText.copyWith(
+        color: AppColors.grey900,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(12.r),
+      ),
+    ),
+  );
+
+  static final outlinedButtonThemeDark = OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      foregroundColor: Colors.white,
+      textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(12.r),
       ),
     ),
   );
