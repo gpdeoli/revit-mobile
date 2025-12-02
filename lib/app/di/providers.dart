@@ -8,7 +8,7 @@ import 'package:revit_mobile/infrastructure/network/auth_interceptor.dart';
 import 'package:revit_mobile/infrastructure/network/dio_api_client.dart';
 import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 
-final goRouterProvider = Provider<GoRouter>((ref) => AppRouter.router);
+final routerProvider = Provider<GoRouter>((ref) => AppRouter.router);
 
 final _dioProvider = Provider<Dio>(
   (ref) =>

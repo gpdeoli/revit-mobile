@@ -9,6 +9,14 @@ class AppTheme {
     stepCounterTextColor: AppColors.grey900,
     activeCircleStepColor: AppColors.grey500,
     circleStepColor: AppColors.grey300,
+    bottomNavBarBorderColor: AppColors.grey75,
+    groupRelatedColor: AppColors.blue400,
+    onGroupRelatedColor: Colors.white,
+    eventRelatedColor: AppColors.yellow500,
+    onEventRelatedColor: AppColors.grey900,
+    exploreTabNotSelectedColor: AppColors.grey25,
+    onTabColor: AppColors.grey900,
+    onTabDisabledColor: AppColors.grey900,
 
     elevatedButtonText: AppTypography.elevatedButtonText,
     textButtonText: AppTypography.textButtonText,
@@ -17,7 +25,15 @@ class AppTheme {
   static final AppThemeExtension _darkAppTheme = AppThemeExtension(
     stepCounterTextColor: AppColors.grey200,
     activeCircleStepColor: AppColors.grey200,
-    circleStepColor: AppColors.grey750,
+    circleStepColor: AppColors.grey650,
+    bottomNavBarBorderColor: AppColors.grey650,
+    groupRelatedColor: AppColors.blue400,
+    onGroupRelatedColor: Colors.white,
+    eventRelatedColor: AppColors.yellow500,
+    onEventRelatedColor: AppColors.grey900,
+    exploreTabNotSelectedColor: AppColors.grey650,
+    onTabColor: AppColors.grey900,
+    onTabDisabledColor: AppColors.grey25,
 
     elevatedButtonText: AppTypography.elevatedButtonText,
     textButtonText: AppTypography.textButtonText,
@@ -42,6 +58,7 @@ class AppTheme {
         onPrimary: Colors.white,
         error: AppColors.red500,
         onError: Colors.white,
+        shadow: AppColors.grey800,
       ),
 
       appBarTheme: AppBarThemeData(backgroundColor: Colors.transparent),
@@ -59,7 +76,11 @@ class AppTheme {
       elevatedButtonTheme: elevatedButtonThemeLight,
       textButtonTheme: textButtonThemeLight,
 
-      progressIndicatorTheme: ProgressIndicatorThemeData(color: Colors.white),
+      bottomNavigationBarTheme: bottomNavBarItemLight,
+
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: AppColors.orange500,
+      ),
 
       extensions: [_lightAppTheme],
     );
@@ -84,6 +105,7 @@ class AppTheme {
         onPrimary: Colors.white,
         error: AppColors.red600,
         onError: Colors.white,
+        shadow: AppColors.grey800,
       ),
 
       appBarTheme: AppBarThemeData(
@@ -103,6 +125,8 @@ class AppTheme {
       inputDecorationTheme: inputDecorationDark,
       elevatedButtonTheme: elevatedButtonThemeDark,
       textButtonTheme: textButtonThemeDark,
+
+      bottomNavigationBarTheme: bottomNavBarItemDark,
 
       extensions: [_darkAppTheme],
     );
@@ -231,5 +255,21 @@ class AppTheme {
         color: AppColors.grey900,
       ),
     ),
+  );
+
+  static final bottomNavBarItemLight = BottomNavigationBarThemeData(
+    backgroundColor: Colors.white,
+    selectedIconTheme: IconThemeData(color: AppColors.orange500, size: 24.sp),
+    unselectedIconTheme: IconThemeData(color: AppColors.grey900, size: 24.sp),
+    showSelectedLabels: false,
+    showUnselectedLabels: false,
+  );
+
+  static final bottomNavBarItemDark = BottomNavigationBarThemeData(
+    backgroundColor: Colors.white,
+    selectedIconTheme: IconThemeData(color: AppColors.orange500, size: 24.sp),
+    unselectedIconTheme: IconThemeData(color: Colors.white, size: 24.sp),
+    showSelectedLabels: false,
+    showUnselectedLabels: false,
   );
 }

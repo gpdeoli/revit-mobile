@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:revit_mobile/src/explore/widgets/app_bar.dart';
+import 'package:revit_mobile/src/explore/widgets/tabs.dart';
+
+class ExplorePageLayout extends ConsumerWidget {
+  const ExplorePageLayout({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Column(
+        children: [
+          ExploreAppBar(onIconPressed: () {}),
+          SizedBox(height: 18.h),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                GroupTab(isSelected: true),
+                SizedBox(width: 12.w),
+                EventTab(isSelected: false),
+              ],
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Expanded(child: child),
+          SizedBox(height: 8.h),
+        ],
+      ),
+    );
+  }
+}

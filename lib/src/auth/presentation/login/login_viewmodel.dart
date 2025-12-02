@@ -13,7 +13,7 @@ class LoginViewModel extends Notifier<LoginState> {
   LoginViewModel();
 
   late final IAuthRepository _authRepository = ref.read(authRepositoryProvider);
-  late final GoRouter _router = ref.read(goRouterProvider);
+  late final GoRouter _router = ref.read(routerProvider);
 
   @override
   LoginState build() => LoginState();

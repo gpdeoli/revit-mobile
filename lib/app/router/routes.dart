@@ -10,4 +10,9 @@ class Routes {
   static const registerBirthdate = "/birthdate";
   static const registerPassword = "/password";
   static const registrationComplete = "/complete";
+
+  static const groups = "/groups";
+  static const events = "/events";
+  static const notifications = "/notifications";
+  static const profile = "/profile";
 }

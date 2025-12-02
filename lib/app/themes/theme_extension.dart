@@ -5,6 +5,14 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.stepCounterTextColor,
     required this.activeCircleStepColor,
     required this.circleStepColor,
+    required this.bottomNavBarBorderColor,
+    required this.groupRelatedColor,
+    required this.onGroupRelatedColor,
+    required this.eventRelatedColor,
+    required this.onEventRelatedColor,
+    required this.exploreTabNotSelectedColor,
+    required this.onTabColor,
+    required this.onTabDisabledColor,
 
     required this.elevatedButtonText,
     required this.textButtonText,
@@ -13,6 +21,14 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color? stepCounterTextColor;
   final Color? activeCircleStepColor;
   final Color? circleStepColor;
+  final Color? bottomNavBarBorderColor;
+  final Color? groupRelatedColor;
+  final Color? onGroupRelatedColor;
+  final Color? eventRelatedColor;
+  final Color? onEventRelatedColor;
+  final Color? exploreTabNotSelectedColor;
+  final Color? onTabColor;
+  final Color? onTabDisabledColor;
 
   final TextStyle? elevatedButtonText;
   final TextStyle? textButtonText;
@@ -22,6 +38,13 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? stepCounterTextColor,
     Color? activeCircleStepColor,
     Color? circleStepColor,
+    Color? bottomNavBarBorderColor,
+    Color? groupRelatedColor,
+    Color? onGroupRelatedColor,
+    Color? eventRelatedColor,
+    Color? exploreTabNotSelectedColor,
+    Color? onTabColor,
+    Color? onTabDisabledColor,
 
     TextStyle? elevatedButtonText,
     TextStyle? textButtonText,
@@ -30,6 +53,14 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       stepCounterTextColor: stepCounterTextColor,
       activeCircleStepColor: activeCircleStepColor,
       circleStepColor: circleStepColor,
+      bottomNavBarBorderColor: bottomNavBarBorderColor,
+      groupRelatedColor: groupRelatedColor,
+      onGroupRelatedColor: onGroupRelatedColor,
+      eventRelatedColor: eventRelatedColor,
+      onEventRelatedColor: onEventRelatedColor,
+      exploreTabNotSelectedColor: exploreTabNotSelectedColor,
+      onTabColor: onTabColor,
+      onTabDisabledColor: onTabDisabledColor,
 
       elevatedButtonText: elevatedButtonText,
       textButtonText: textButtonText,
@@ -48,6 +79,14 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       stepCounterTextColor: stepCounterTextColor,
       activeCircleStepColor: activeCircleStepColor,
       circleStepColor: circleStepColor,
+      bottomNavBarBorderColor: bottomNavBarBorderColor,
+      groupRelatedColor: groupRelatedColor,
+      onGroupRelatedColor: onGroupRelatedColor,
+      eventRelatedColor: eventRelatedColor,
+      onEventRelatedColor: onEventRelatedColor,
+      exploreTabNotSelectedColor: exploreTabNotSelectedColor,
+      onTabColor: onTabColor,
+      onTabDisabledColor: onTabDisabledColor,
 
       elevatedButtonText: elevatedButtonText,
       textButtonText: textButtonText,
