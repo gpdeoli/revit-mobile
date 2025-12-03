@@ -17,6 +17,7 @@ class AppTheme {
     exploreTabNotSelectedColor: AppColors.grey25,
     onTabColor: AppColors.grey900,
     onTabDisabledColor: AppColors.grey900,
+    warning: AppColors.yellow400,
 
     elevatedButtonText: AppTypography.elevatedButtonText,
     textButtonText: AppTypography.textButtonText,
@@ -34,6 +35,7 @@ class AppTheme {
     exploreTabNotSelectedColor: AppColors.grey650,
     onTabColor: AppColors.grey900,
     onTabDisabledColor: AppColors.grey25,
+    warning: AppColors.yellow400,
 
     elevatedButtonText: AppTypography.elevatedButtonText,
     textButtonText: AppTypography.textButtonText,

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:revit_mobile/src/group/presentation/widgets/action_group_button.dart';
-import 'package:revit_mobile/src/group/presentation/widgets/group_banner.dart';
-import 'package:revit_mobile/src/group/presentation/widgets/group_icon.dart';
-import 'package:revit_mobile/src/group/presentation/widgets/total_members_badge.dart';
+import 'package:revit_mobile/src/group/presentation/groups/widgets/action_group_button.dart';
+import 'package:revit_mobile/src/group/presentation/groups/widgets/group_banner.dart';
+import 'package:revit_mobile/src/group/presentation/groups/widgets/group_icon.dart';
+import 'package:revit_mobile/src/group/presentation/groups/widgets/total_members_badge.dart';
 
 class GroupCard extends StatelessWidget {
   const GroupCard({

@@ -18,6 +18,8 @@ class TextInput extends StatelessWidget {
   final String? Function(String? value)? validator;
   final ValueChanged<String>? onValueChanged;
   final List<TextInputFormatter>? inputFormatters;
+  final int? maxLines;
+  final Color? cursorColor;
 
   const TextInput({
     super.key,
@@ -37,6 +39,8 @@ class TextInput extends StatelessWidget {
     this.labelText,
     this.hintText,
     this.inputFormatters,
+    this.maxLines = 1,
+    this.cursorColor,
   });
 
   @override
@@ -49,7 +53,9 @@ class TextInput extends StatelessWidget {
         SizedBox(height: MediaQuery.of(context).size.height * 0.01),
 
         TextFormField(
+          cursorColor: cursorColor,
           focusNode: focusNode,
+          maxLines: maxLines,
           autovalidateMode: autoValidateMode,
           initialValue: initialValue,
           onTap: onTap,

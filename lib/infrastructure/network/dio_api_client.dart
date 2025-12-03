@@ -88,6 +88,7 @@ class DioApiClient extends ApiClient {
       );
       return response.toResponse(fromJson);
     } on dio.DioException catch (err) {
+      print(err.response?.data);
       throw err.toRequestException(fromErrorJson);
     } catch (err) {
       throw Exception("error on PATCH operation");

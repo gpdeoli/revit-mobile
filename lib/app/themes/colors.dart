@@ -6,6 +6,7 @@ class AppColors {
 
   static const Color orange500 = Color(0xFFED7224);
 
+  static const Color yellow400 = Color(0xFFE9D502);
   static const Color yellow500 = Color(0xFFF8BE00);
 
   static const Color red500 = Color(0xFFFF0000);

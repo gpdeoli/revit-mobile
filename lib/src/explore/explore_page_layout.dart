@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:revit_mobile/src/explore/widgets/app_bar.dart';
 import 'package:revit_mobile/src/explore/widgets/tabs.dart';
-import 'package:revit_mobile/src/group/presentation/widgets/group_filters_bottom_sheet.dart';
+import 'package:revit_mobile/src/group/presentation/groups/widgets/group_filters_bottom_sheet.dart';
 
 class ExplorePageLayout extends ConsumerWidget {
   const ExplorePageLayout({super.key, required this.child});

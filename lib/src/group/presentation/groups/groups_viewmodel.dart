@@ -2,13 +2,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revit_mobile/app/di/group_providers.dart';
 import 'package:revit_mobile/app/di/providers.dart';
-import 'package:revit_mobile/src/city/domain/city.dart';
 import 'package:revit_mobile/src/city/domain/input/get_cities_filters.dart';
 import 'package:revit_mobile/src/group/domain/errors/get_groups_error.dart';
 import 'package:revit_mobile/src/group/domain/group.dart';
-import 'package:revit_mobile/src/group/domain/inputs/create_group_data.dart';
 import 'package:revit_mobile/src/group/domain/inputs/group_filters.dart';
-import 'package:revit_mobile/src/group/presentation/groups_state.dart';
+import 'package:revit_mobile/src/group/presentation/groups/groups_state.dart';
 
 class GroupsViewModel extends Notifier<GroupsState> {
   late final _groupRepository = ref.read(groupRepositoryProvider);
@@ -80,30 +78,6 @@ class GroupsViewModel extends Notifier<GroupsState> {
     }
   }
 
-  Future<void> createGroup({
-    required String name,
-    required String description,
-    required String visibility,
-    required int cityId,
-  }) async {
-    final newGroup = CreateGroupData(
-      name: name,
-      description: description,
-      visibility: visibility,
-      cityId: 1,
-    );
-
-    final result = await _groupRepository.createGroup(newGroup);
-    result.when(
-      success: (_) {
-        loadGroups(state.filters);
-      },
-      failure: (_) {
-        state = state.copyWith(errorMessage: 'Falha ao criar o grupo.');
-      },
-    );
-  }
-
   void setFilters({
     int? city,
     String? groupName,
@@ -131,16 +105,7 @@ class GroupsViewModel extends Notifier<GroupsState> {
         state = state.copyWith(suggestedCities: cities);
       },
       failure: (_) {
-        state = state.copyWith(
-          suggestedCities: [
-            City(
-              id: 1,
-              name: "Deu erro",
-              stateName: "Erro",
-              countryName: "Erro",
-            ),
-          ],
-        );
+        state = state.copyWith(suggestedCities: const []);
       },
     );
   }

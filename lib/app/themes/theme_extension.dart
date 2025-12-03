@@ -13,6 +13,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.exploreTabNotSelectedColor,
     required this.onTabColor,
     required this.onTabDisabledColor,
+    required this.warning,
 
     required this.elevatedButtonText,
     required this.textButtonText,
@@ -29,6 +30,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color? exploreTabNotSelectedColor;
   final Color? onTabColor;
   final Color? onTabDisabledColor;
+  final Color? warning;
 
   final TextStyle? elevatedButtonText;
   final TextStyle? textButtonText;
@@ -45,6 +47,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? exploreTabNotSelectedColor,
     Color? onTabColor,
     Color? onTabDisabledColor,
+    Color? warning,
 
     TextStyle? elevatedButtonText,
     TextStyle? textButtonText,
@@ -61,6 +64,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       exploreTabNotSelectedColor: exploreTabNotSelectedColor,
       onTabColor: onTabColor,
       onTabDisabledColor: onTabDisabledColor,
+      warning: warning,
 
       elevatedButtonText: elevatedButtonText,
       textButtonText: textButtonText,
@@ -87,6 +91,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       exploreTabNotSelectedColor: exploreTabNotSelectedColor,
       onTabColor: onTabColor,
       onTabDisabledColor: onTabDisabledColor,
+      warning: warning,
 
       elevatedButtonText: elevatedButtonText,
       textButtonText: textButtonText,

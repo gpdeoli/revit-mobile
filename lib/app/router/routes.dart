@@ -12,6 +12,7 @@ class Routes {
   static const registrationComplete = "/complete";
 
   static const groups = "/groups";
+  static const createGroup = "/groups/create";
   static const events = "/events";
   static const notifications = "/notifications";
   static const profile = "/profile";

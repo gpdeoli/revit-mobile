@@ -9,6 +9,7 @@ class CitySelectSearch extends ConsumerStatefulWidget {
   final void Function(int? id) onSelected;
   final City? initialCity;
   final TextEditingController controller;
+  final Color? cursorColor;
 
   const CitySelectSearch({
     super.key,
@@ -16,6 +17,7 @@ class CitySelectSearch extends ConsumerStatefulWidget {
     required this.onSelected,
     this.initialCity,
     required this.controller,
+    this.cursorColor,
   });
 
   @override
@@ -59,14 +61,13 @@ class _CitySelectSearchState extends ConsumerState<CitySelectSearch> {
         return widget.cities;
       },
       onSelected: (city) => widget.onSelected(city.id),
-      fieldViewBuilder: (context, controller, _, _) {
-        return TextInput(
-          controller: controller,
-          focusNode: focusNode,
-          labelText: 'Cidade',
-          hintText: 'Curitiba',
-        );
-      },
+      fieldViewBuilder: (context, controller, _, _) => TextInput(
+        controller: controller,
+        focusNode: focusNode,
+        labelText: 'Cidade',
+        hintText: 'Curitiba',
+        cursorColor: widget.cursorColor,
+      ),
       optionsViewBuilder: (context, onSelected, options) {
         return Material(
           elevation: 4,

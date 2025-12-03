@@ -1,12 +1,17 @@
+import 'dart:io';
+
+import 'package:revit_mobile/src/group/domain/group.dart';
 import 'package:revit_mobile/src/shared/domain/image_mimetypes.dart';
 
 class CreateGroupData {
   final String name;
   final String description;
-  final String visibility;
+  final GroupVisibility visibility;
   final int cityId;
   final ImageMimetypes? bannerContentType;
   final ImageMimetypes? mainPhotoContentType;
+  final File? bannerImage;
+  final File? mainPhotoImage;
 
   CreateGroupData({
     required this.name,
@@ -15,26 +20,23 @@ class CreateGroupData {
     this.cityId = 1,
     this.bannerContentType,
     this.mainPhotoContentType,
+    this.bannerImage,
+    this.mainPhotoImage,
   });
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> attributes = {
       'name': name,
       'description': description,
-      'visibility': visibility,
+      'visibility': visibility.toString().split('.').last,
       'cityId': cityId,
     };
 
     if (bannerContentType != null) {
-      final partialContentType = bannerContentType.toString().split('.').last;
-      attributes['bannerContentType'] = 'image/$partialContentType';
+      attributes['bannerContentType'] = bannerContentType?.mimeType;
     }
     if (mainPhotoContentType != null) {
-      final partialContentType = mainPhotoContentType
-          .toString()
-          .split('.')
-          .last;
-      attributes['mainPhotoContentType'] = 'image/$partialContentType';
+      attributes['mainPhotoContentType'] = mainPhotoContentType?.mimeType;
     }
 
     return attributes;

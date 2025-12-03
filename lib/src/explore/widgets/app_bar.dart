@@ -11,7 +11,7 @@ class ExploreAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: TextInput(
           prefixIcon: IconButton(
             onPressed: onIconPressed,

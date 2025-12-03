@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/app/di/group_providers.dart';
+import 'package:revit_mobile/app/router/routes.dart';
 import 'package:revit_mobile/app/themes/theme_extension.dart';
-import 'package:revit_mobile/src/group/presentation/widgets/group_card.dart';
+import 'package:revit_mobile/src/group/presentation/groups/widgets/group_card.dart';
 import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
 
 class GroupsPage extends ConsumerStatefulWidget {
@@ -102,7 +104,7 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
           right: 5.w,
           child: FloatingActionButton(
             elevation: 2,
-            onPressed: () {},
+            onPressed: () => context.push(Routes.createGroup),
             backgroundColor: themeExtension?.groupRelatedColor,
             foregroundColor: themeExtension?.onGroupRelatedColor,
             child: const Icon(Icons.add),
