@@ -8,9 +8,19 @@ class AppTypography {
     fontWeight: FontWeight.w600,
   );
 
+  static final headlineMedium = GoogleFonts.inter(
+    fontSize: 28.sp,
+    fontWeight: FontWeight.w400,
+  );
+
   static final labelMedium = GoogleFonts.inter(
     fontWeight: FontWeight.w600,
     fontSize: 14.sp,
+  );
+
+  static final labelSmall = GoogleFonts.inter(
+    fontWeight: FontWeight.w400,
+    fontSize: 12.sp,
   );
 
   static final regularText = GoogleFonts.inter(

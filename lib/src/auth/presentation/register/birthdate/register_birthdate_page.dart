@@ -108,7 +108,7 @@ class _RegisterBirthdateState extends ConsumerState<RegisterBirthdatePage> {
   void _nextPage(BuildContext context) {
     final isFormOk = _formKey.currentState?.validate() ?? false;
     if (isFormOk) {
-      context.push(Routes.registerPassword);
+      context.pushNamed(Routes.registerPassword);
     }
   }
 

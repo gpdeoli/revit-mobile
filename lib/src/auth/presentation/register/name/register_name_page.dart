@@ -72,7 +72,7 @@ class RegisterNamePage extends ConsumerWidget {
   void _nextPage(BuildContext context, RegisterNameViewModel vm) {
     final isFormOk = _formKey.currentState?.validate() ?? false;
     if (isFormOk) {
-      vm.nextPage(() => context.push(Routes.registerNickname));
+      vm.nextPage(() => context.pushNamed(Routes.registerNickname));
     }
   }
 }

@@ -1,7 +1,7 @@
-import 'package:revit_mobile/src/group/domain/group.dart';
+import 'package:revit_mobile/src/group/domain/minified_group.dart';
 
 class GetGroupsResponse {
-  final List<Group> groups;
+  final List<MinifiedGroup> groups;
   final int totalPages;
   final int currentPage;
 
@@ -14,7 +14,7 @@ class GetGroupsResponse {
   factory GetGroupsResponse.fromJson(Map<String, dynamic> json) {
     final groupsJson = json['groups'] as List<dynamic>;
     final groups = groupsJson
-        .map((groupJson) => Group.fromJson(groupJson))
+        .map((groupJson) => MinifiedGroup.fromJson(groupJson))
         .toList();
     final totalPages = json['totalPages'] as int;
     final currentPage = json['currentPage'] as int;

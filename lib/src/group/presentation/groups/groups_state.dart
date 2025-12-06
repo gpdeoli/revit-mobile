@@ -1,6 +1,6 @@
 import 'package:revit_mobile/src/city/domain/city.dart';
-import 'package:revit_mobile/src/group/domain/group.dart';
 import 'package:revit_mobile/src/group/domain/inputs/group_filters.dart';
+import 'package:revit_mobile/src/group/domain/minified_group.dart';
 
 class GroupsState {
   const GroupsState({
@@ -13,7 +13,7 @@ class GroupsState {
     this.suggestedCities = const [],
   });
 
-  final List<Group> groups;
+  final List<MinifiedGroup> groups;
   final int totalPages;
   final GroupFilters filters;
   final bool isLoading;
@@ -22,7 +22,7 @@ class GroupsState {
   final List<City> suggestedCities;
 
   GroupsState copyWith({
-    List<Group>? groups,
+    List<MinifiedGroup>? groups,
     GroupFilters? filters,
     bool? isLoading,
     int? totalPages,

@@ -80,7 +80,7 @@ class RegisterEmailPage extends ConsumerWidget {
   void _nextPage(BuildContext context) {
     final isFormOk = _formKey.currentState?.validate() ?? false;
     if (isFormOk) {
-      context.push(Routes.registerBirthdate);
+      context.pushNamed(Routes.registerBirthdate);
     }
   }
 

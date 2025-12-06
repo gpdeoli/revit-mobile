@@ -40,7 +40,7 @@ class LoginViewModel extends Notifier<LoginState> {
     _setLoading(false);
 
     result.when(
-      success: (_) => _router.go(Routes.home),
+      success: (_) => _router.goNamed(Routes.maps),
       failure: (error) => _setLoginError(error),
     );
   }

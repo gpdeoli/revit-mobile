@@ -96,7 +96,7 @@ class RegisterNicknamePage extends ConsumerWidget {
   void _nextPage(BuildContext context) {
     final isFormOk = _formKey.currentState?.validate() ?? false;
     if (isFormOk) {
-      context.push(Routes.registerEmail);
+      context.pushNamed(Routes.registerEmail);
     }
   }
 

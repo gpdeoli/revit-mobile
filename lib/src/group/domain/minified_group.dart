@@ -1,0 +1,32 @@
+import 'package:revit_mobile/src/group/domain/group.dart';
+
+class MinifiedGroup {
+  final int id;
+  final String name;
+  final String? bannerUrl;
+  final String? mainPhotoUrl;
+  final MemberType? memberType;
+  final int totalMembers;
+
+  MinifiedGroup({
+    required this.id,
+    required this.name,
+    this.bannerUrl,
+    this.mainPhotoUrl,
+    required this.memberType,
+    required this.totalMembers,
+  });
+
+  factory MinifiedGroup.fromJson(Map<String, dynamic> json) {
+    return MinifiedGroup(
+      id: json['id'] as int,
+      name: json['name'] as String,
+      bannerUrl: json['banner'] as String?,
+      mainPhotoUrl: json['mainPhoto'] as String?,
+      memberType: MemberType.values.firstWhere(
+        (e) => e.toString() == 'MemberType.${json['memberType']}',
+      ),
+      totalMembers: json['totalMembers'] as int,
+    );
+  }
+}

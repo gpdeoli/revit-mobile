@@ -61,7 +61,10 @@ class RegisterPasswordViewModel extends Notifier<RegisterPasswordState> {
 
     final result = await _authRepository.signUp(signUpData);
 
-    result.when(success: (_) => context.go(Routes.login), failure: _checkError);
+    result.when(
+      success: (_) => context.goNamed(Routes.login),
+      failure: _checkError,
+    );
   }
 
   void _checkError(SignUpError signUpError) {

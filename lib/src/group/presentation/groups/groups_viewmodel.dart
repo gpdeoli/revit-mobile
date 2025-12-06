@@ -55,6 +55,7 @@ class GroupsViewModel extends Notifier<GroupsState> {
           filters: state.filters.copyWith(page: currentPage + 1),
           groups: [...state.groups, ...response.groups],
           isLoadingMore: false,
+          totalPages: response.totalPages,
         );
       },
       failure: (err) {

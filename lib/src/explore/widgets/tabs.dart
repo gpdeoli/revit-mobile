@@ -16,7 +16,7 @@ class EventTab extends ConsumerWidget {
     return Expanded(
       child: Material(
         child: ElevatedButton(
-          onPressed: isSelected ? () => context.push(Routes.groups) : null,
+          onPressed: isSelected ? () => context.pushNamed(Routes.groups) : null,
           style: ElevatedButtonTheme.of(context).style?.copyWith(
             backgroundColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.disabled)) {
@@ -49,7 +49,7 @@ class GroupTab extends ConsumerWidget {
 
     return Expanded(
       child: ElevatedButton(
-        onPressed: isSelected ? () => context.push(Routes.events) : null,
+        onPressed: isSelected ? () => context.pushNamed(Routes.events) : null,
         style: ElevatedButtonTheme.of(context).style?.copyWith(
           backgroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {

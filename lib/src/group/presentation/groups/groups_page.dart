@@ -19,7 +19,7 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
   final ScrollController _scrollController = ScrollController();
 
   void _loadMoreGroupsWhenScrollsToEnd() {
-    if (_scrollController.position.pixels ==
+    if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent * 0.8) {
       ref.read(groupsVMProvider.notifier).loadMoreGroups();
     }
@@ -56,7 +56,7 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
     }
 
     if (state.groups.isEmpty) {
-      return const EmptyGroups();
+      return const _EmptyGroups();
     }
 
     return Stack(
@@ -66,19 +66,19 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
           padding: EdgeInsets.all(16.r),
           itemCount: state.groups.length + 1,
           separatorBuilder: (_, __) => SizedBox(height: 20.h),
-          itemBuilder: (_, index) {
-            if (index == state.groups.length) {
+          itemBuilder: (context, index) {
+            if (index >= state.groups.length) {
               if (state.isLoadingMore) {
                 return Padding(
                   padding: EdgeInsets.all(20.r),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: const Center(child: CircularProgressIndicator()),
                 );
               }
 
               if (state.totalPages == state.filters.page) {
                 return Padding(
                   padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
-                  child: Center(
+                  child: const Center(
                     child: Text(
                       "Não há mais grupos para exibir",
                       style: TextStyle(color: Colors.grey),
@@ -86,16 +86,21 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
                   ),
                 );
               }
+
+              return const SizedBox.shrink();
             }
 
             final group = state.groups[index];
             return GroupCard(
               name: group.name,
-              bannerUrl: group.banner,
-              mainPhotoUrl: group.mainPhoto,
+              bannerUrl: group.bannerUrl,
+              mainPhotoUrl: group.mainPhotoUrl,
               isMember: group.memberType != null,
               totalMembers: group.totalMembers,
-              onPressed: () {},
+              onPressed: () => context.pushNamed(
+                Routes.groupDetails,
+                pathParameters: {'groupId': group.id.toString()},
+              ),
             );
           },
         ),
@@ -104,7 +109,7 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
           right: 5.w,
           child: FloatingActionButton(
             elevation: 2,
-            onPressed: () => context.push(Routes.createGroup),
+            onPressed: () => context.pushNamed(Routes.createGroup),
             backgroundColor: themeExtension?.groupRelatedColor,
             foregroundColor: themeExtension?.onGroupRelatedColor,
             child: const Icon(Icons.add),
@@ -115,8 +120,8 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
   }
 }
 
-class EmptyGroups extends StatelessWidget {
-  const EmptyGroups({super.key});
+class _EmptyGroups extends StatelessWidget {
+  const _EmptyGroups();
 
   @override
   Widget build(BuildContext context) {

@@ -48,6 +48,8 @@ class AppTheme {
         bodyMedium: AppTypography.regularText,
         labelLarge: AppTypography.elevatedButtonText,
         labelMedium: AppTypography.labelMedium,
+        labelSmall: AppTypography.labelSmall,
+        headlineMedium: AppTypography.headlineMedium,
       ),
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.lightBackgroundColor,
@@ -96,6 +98,8 @@ class AppTheme {
         bodyMedium: AppTypography.regularText,
         labelLarge: AppTypography.elevatedButtonText,
         labelMedium: AppTypography.labelMedium,
+        labelSmall: AppTypography.labelSmall,
+        headlineMedium: AppTypography.headlineMedium,
       ),
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.darkBackgroundColor,
@@ -217,6 +221,7 @@ class AppTheme {
       textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
       disabledBackgroundColor: AppColors.grey600,
       disabledForegroundColor: Colors.white,
+      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       alignment: Alignment.center,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(12.r),
@@ -236,6 +241,7 @@ class AppTheme {
       textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
       disabledBackgroundColor: AppColors.grey300,
       disabledForegroundColor: Colors.white,
+      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       alignment: Alignment.center,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(12.r),
@@ -267,6 +273,7 @@ class AppTheme {
       textStyle: AppTypography.elevatedButtonText.copyWith(
         color: AppColors.grey900,
       ),
+      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(12.r),
       ),
@@ -277,6 +284,7 @@ class AppTheme {
     style: OutlinedButton.styleFrom(
       foregroundColor: Colors.white,
       textStyle: AppTypography.elevatedButtonText.copyWith(color: Colors.white),
+      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(12.r),
       ),

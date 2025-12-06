@@ -21,16 +21,16 @@ class _BottomNavBarState extends ConsumerState<BottomNavBar> {
     });
     switch (index) {
       case 0:
-        router.go(Routes.home);
+        router.goNamed(Routes.maps);
         break;
       case 1:
-        router.go(Routes.groups);
+        router.goNamed(Routes.groups);
         break;
       case 2:
-        router.go(Routes.notifications);
+        router.goNamed(Routes.notifications);
         break;
       case 3:
-        router.go(Routes.profile);
+        router.goNamed(Routes.profile);
         break;
     }
   }

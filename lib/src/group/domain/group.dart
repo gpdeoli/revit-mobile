@@ -1,4 +1,5 @@
-import 'package:revit_mobile/src/group/domain/group_member.dart';
+import 'package:revit_mobile/src/group/domain/friend_in_group.dart';
+import 'package:revit_mobile/src/group/domain/upcoming_group_events.dart';
 
 class Group {
   const Group({
@@ -13,6 +14,7 @@ class Group {
     required this.state,
     required this.memberType,
     required this.friendsInGroup,
+    required this.upcomingEvents,
     required this.totalMembers,
   });
 
@@ -26,7 +28,8 @@ class Group {
   final String city;
   final String state;
   final MemberType? memberType;
-  final List<GroupMember> friendsInGroup;
+  final List<FriendInGroup> friendsInGroup;
+  final List<UpcomingGroupEvents> upcomingEvents;
   final int totalMembers;
 
   factory Group.fromJson(Map<String, dynamic> json) {
@@ -46,7 +49,13 @@ class Group {
         (e) => e.toString() == 'MemberType.${json['memberType']}',
       ),
       friendsInGroup: (json['friendsInGroup'] as List<dynamic>)
-          .map((item) => GroupMember.fromJson(item as Map<String, dynamic>))
+          .map((item) => FriendInGroup.fromJson(item as Map<String, dynamic>))
+          .toList(),
+      upcomingEvents: (json['upcomingEvents'] as List<dynamic>)
+          .map(
+            (item) =>
+                UpcomingGroupEvents.fromJson(item as Map<String, dynamic>),
+          )
           .toList(),
       totalMembers: json['totalMembers'] as int,
     );

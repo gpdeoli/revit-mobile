@@ -10,42 +10,54 @@ import 'package:revit_mobile/src/auth/presentation/register/name/register_name_p
 import 'package:revit_mobile/src/auth/presentation/register/nickname/register_nickname_page.dart';
 import 'package:revit_mobile/src/auth/presentation/register/password/register_password_page.dart';
 import 'package:revit_mobile/src/auth/presentation/register/register_root_page.dart';
+import 'package:revit_mobile/src/group/domain/group.dart';
 import 'package:revit_mobile/src/group/presentation/create_group/create_group_form_page.dart';
+import 'package:revit_mobile/src/group/presentation/group_details/group_details_page.dart';
 import 'package:revit_mobile/src/group/presentation/groups/groups_page.dart';
+import 'package:revit_mobile/src/group/presentation/members/members_page.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_page.dart';
 import 'package:revit_mobile/src/shared/widgets/base_layout.dart';
 import 'package:revit_mobile/src/explore/explore_page_layout.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.login,
+    initialLocation: '/login',
     redirect: _redirectIfNotAuthenticated,
     routes: [
       // login page
-      GoRoute(path: Routes.login, builder: (context, state) => LoginPage()),
+      GoRoute(
+        name: Routes.login,
+        path: '/login',
+        builder: (context, state) => LoginPage(),
+      ),
 
       // register page flux
       ShellRoute(
         builder: (_, _, child) => RegisterRootPage(child: child),
         routes: [
           GoRoute(
-            path: Routes.registerName,
+            name: Routes.registerName,
+            path: '/name',
             builder: (context, state) => RegisterNamePage(),
           ),
           GoRoute(
-            path: Routes.registerNickname,
+            name: Routes.registerNickname,
+            path: '/nickname',
             builder: (context, state) => RegisterNicknamePage(),
           ),
           GoRoute(
-            path: Routes.registerEmail,
+            name: Routes.registerEmail,
+            path: '/email',
             builder: (context, state) => RegisterEmailPage(),
           ),
           GoRoute(
-            path: Routes.registerBirthdate,
+            name: Routes.registerBirthdate,
+            path: '/birthdate',
             builder: (context, state) => RegisterBirthdatePage(),
           ),
           GoRoute(
-            path: Routes.registerPassword,
+            name: Routes.registerPassword,
+            path: '/password',
             builder: (context, state) => RegisterPasswordPage(),
           ),
         ],
@@ -54,19 +66,45 @@ class AppRouter {
       ShellRoute(
         builder: (context, state, child) => BaseLayout(child: child),
         routes: [
-          GoRoute(path: Routes.home, builder: (context, state) => MapsPage()),
+          GoRoute(
+            name: Routes.maps,
+            path: '/',
+            builder: (context, state) => MapsPage(),
+          ),
           ShellRoute(
             builder: (context, state, child) => ExplorePageLayout(child: child),
             routes: [
               GoRoute(
-                path: Routes.groups,
+                name: Routes.groups,
+                path: '/groups',
                 builder: (context, state) => GroupsPage(),
               ),
             ],
           ),
           GoRoute(
-            path: Routes.createGroup,
+            name: Routes.createGroup,
+            path: '/group/create',
             builder: (context, state) => CreateGroupFormPage(),
+          ),
+          GoRoute(
+            name: Routes.groupDetails,
+            path: '/group/:groupId',
+            builder: (context, state) {
+              final groupId = state.pathParameters['groupId'] ?? '0';
+              return GroupDetailsPage(groupId: int.parse(groupId));
+            },
+          ),
+          GoRoute(
+            name: Routes.groupMembers,
+            path: '/group/:groupId/members',
+            builder: (context, state) {
+              final groupId = state.pathParameters['groupId'] ?? '0';
+              final currentUserRole = state.extra as MemberType?;
+              return MembersPage(
+                groupId: int.parse(groupId),
+                currenteUserRole: currentUserRole,
+              );
+            },
           ),
         ],
       ),
@@ -84,20 +122,20 @@ class AppRouter {
 
     final String requestedLocation = state.uri.path;
     const List<String> authPages = [
-      Routes.login,
-      Routes.registerEmail,
-      Routes.registerName,
-      Routes.registerBirthdate,
-      Routes.registerNickname,
-      Routes.registerPassword,
+      '/login',
+      '/name',
+      '/email',
+      '/birthdate',
+      '/nickname',
+      '/password',
     ];
 
     if (!isAuthenticated && !authPages.contains(requestedLocation)) {
-      return Routes.login;
+      return '/login';
     }
 
     if (isAuthenticated && authPages.contains(requestedLocation)) {
-      return Routes.home;
+      return '/';
     }
     return null;
   }
