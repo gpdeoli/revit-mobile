@@ -1,11 +1,271 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
+import 'dart:typed_data';
 
-class MapsPage extends ConsumerWidget {
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' as s;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart' as gl;
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:revit_mobile/app/di/maps_provider.dart';
+import 'package:revit_mobile/src/maps/domain/place.dart';
+import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
+import 'package:revit_mobile/src/shared/widgets/text_input.dart';
+
+class MapsPage extends ConsumerStatefulWidget {
   const MapsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return const Center(child: Text('Home Page'));
+  ConsumerState<MapsPage> createState() => _MapsPageState();
+}
+
+class _MapsPageState extends ConsumerState<MapsPage> {
+  MapboxMap? map;
+  final TextEditingController _searchController = TextEditingController();
+  PointAnnotationManager? annotationManager;
+
+  StreamSubscription? userPositionStream;
+
+  @override
+  void initState() {
+    _setupPositionTracking();
+    super.initState();
+
+    _searchController.addListener(() {
+      ref.read(mapVMProvider.notifier).searchPlaces(_searchController.text);
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    _updateMapStyle();
+  }
+
+  @override
+  void dispose() {
+    userPositionStream?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    final state = ref.watch(mapVMProvider);
+
+    _listenToSearchPlacesError();
+    _listenToGetRouteError();
+
+    return Stack(
+      alignment: Alignment.topCenter,
+      children: [
+        Positioned.fill(
+          child: MapWidget(
+            styleUri: Theme.of(context).brightness == Brightness.dark
+                ? MapboxStyles.DARK
+                : MapboxStyles.LIGHT,
+            onMapCreated: _onMapCreated,
+          ),
+        ),
+
+        Positioned(
+          top: 40,
+          left: 20,
+          right: 20,
+          child: Column(
+            children: [
+              TextInput(
+                controller: _searchController,
+                onValueChanged: ref.read(mapVMProvider.notifier).setPlaceQuery,
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    _searchController.clear();
+                    ref.read(mapVMProvider.notifier).setPlaceQuery('');
+                  },
+                  icon: Icon(Icons.clear),
+                ),
+                hintText: 'Pra onde dessa vez?',
+              ),
+              if (state.suggestions.isNotEmpty)
+                Material(
+                  elevation: 4,
+                  borderRadius: BorderRadius.circular(8),
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: state.suggestions.map((place) {
+                      return ListTile(
+                        title: Text(place.fullAddress ?? 'Endereço'),
+                        onTap: () async => await _selectPlace(place),
+                      );
+                    }).toList(),
+                  ),
+                ),
+            ],
+          ),
+        ),
+
+        Positioned(
+          bottom: 40,
+          right: 20,
+          child: FloatingActionButton(
+            backgroundColor: colorScheme.surface,
+            onPressed: _recenterCamera,
+            child: Icon(Icons.my_location, color: colorScheme.onSurface),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _onMapCreated(MapboxMap controller) async {
+    map = controller;
+
+    map?.attribution.updateSettings(AttributionSettings(enabled: false));
+    map?.location.updateSettings(LocationComponentSettings(enabled: true));
+    map?.compass.updateSettings(CompassSettings(enabled: false));
+    map?.scaleBar.updateSettings(ScaleBarSettings(enabled: false));
+
+    map?.setOnMapMoveListener(_onMapMoved);
+
+    annotationManager = await map?.annotations.createPointAnnotationManager();
+  }
+
+  Future<void> _setupPositionTracking() async {
+    bool serviceEnabled;
+    gl.LocationPermission permission;
+
+    serviceEnabled = await gl.Geolocator.isLocationServiceEnabled();
+
+    if (!serviceEnabled) {
+      return Future.error('Location services are disabled.');
+    }
+
+    permission = await gl.Geolocator.checkPermission();
+    if (permission == gl.LocationPermission.denied) {
+      permission = await gl.Geolocator.requestPermission();
+      if (permission == gl.LocationPermission.denied) {
+        return Future.error('Location permissions are denied');
+      }
+    }
+
+    if (permission == gl.LocationPermission.deniedForever) {
+      return Future.error(
+        'Location permissions are permanently denied, we cannot request permissions.',
+      );
+    }
+
+    gl.LocationSettings locationSettings = gl.LocationSettings(
+      accuracy: gl.LocationAccuracy.bestForNavigation,
+      distanceFilter: 50,
+    );
+
+    userPositionStream?.cancel();
+    userPositionStream =
+        gl.Geolocator.getPositionStream(
+          locationSettings: locationSettings,
+        ).listen((gl.Position position) {
+          if (!ref.read(mapVMProvider).followUser) return;
+
+          ref.read(mapVMProvider.notifier).setIgnoreCameraMove(true);
+          map?.setCamera(
+            CameraOptions(
+              center: Point(
+                coordinates: Position(position.longitude, position.latitude),
+              ),
+              zoom: 17,
+            ),
+          );
+        });
+
+    ref.read(mapVMProvider.notifier).setIgnoreCameraMove(false);
+  }
+
+  void _updateMapStyle() {
+    if (map == null) return;
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    map!.loadStyleURI(isDark ? MapboxStyles.DARK : MapboxStyles.LIGHT);
+  }
+
+  void _listenToSearchPlacesError() {
+    ref.listen<String?>(
+      mapVMProvider.select((state) => state.errorSearchingPlaces),
+      (previous, next) {
+        if (next != null) {
+          CustomSnackbar.show(context, next, isError: true);
+        }
+      },
+    );
+  }
+
+  void _listenToGetRouteError() {
+    ref.listen<String?>(
+      mapVMProvider.select((state) => state.errorGettingRoute),
+      (previous, next) {
+        if (next != null) {
+          CustomSnackbar.show(context, next, isError: true);
+        }
+      },
+    );
+  }
+
+  Future<void> _selectPlace(Place place) async {
+    _searchController.clear();
+    ref.read(mapVMProvider.notifier).setPlaceQuery('');
+    ref.read(mapVMProvider.notifier).selectPlace(place);
+    map?.flyTo(
+      CameraOptions(
+        center: Point(coordinates: Position(place.longitude, place.latitude)),
+        zoom: 17,
+      ),
+      null,
+    );
+
+    await _addMarker(place.latitude, place.longitude);
+  }
+
+  Future<void> _addMarker(double latitude, double longitude) async {
+    final point = Point(coordinates: Position(longitude, latitude));
+
+    annotationManager?.deleteAll();
+    await annotationManager?.create(
+      PointAnnotationOptions(
+        geometry: point,
+        iconSize: 0.15,
+        image: await _loadAssetImage('assets/images/map-pin.png'),
+      ),
+    );
+  }
+
+  Future<Uint8List> _loadAssetImage(String path) async {
+    final byteData = await s.rootBundle.load(path);
+    return byteData.buffer.asUint8List();
+  }
+
+  Future<void> _recenterCamera() async {
+    final position = await gl.Geolocator.getCurrentPosition();
+
+    ref.read(mapVMProvider.notifier).setFollowUser(true);
+    ref.read(mapVMProvider.notifier).setIgnoreCameraMove(true);
+
+    map?.flyTo(
+      CameraOptions(
+        center: Point(
+          coordinates: Position(position.longitude, position.latitude),
+        ),
+        zoom: 17,
+      ),
+      null,
+    );
+
+    ref.read(mapVMProvider.notifier).setIgnoreCameraMove(false);
+  }
+
+  void _onMapMoved(MapContentGestureContext gesture) {
+    if (ref.read(mapVMProvider).ignoreCameraMove) return;
+
+    ref.read(mapVMProvider.notifier).setFollowUser(false);
   }
 }

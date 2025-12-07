@@ -1,0 +1,1 @@
+class NoRouteFound implements Exception {}

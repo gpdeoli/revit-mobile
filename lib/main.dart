@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' as mapbox;
 import 'package:revit_mobile/app/router/router.dart';
 import 'package:revit_mobile/app/themes/themes.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  String accessToken = const String.fromEnvironment('MAPS_ACCESS_TOKEN');
+  mapbox.MapboxOptions.setAccessToken(accessToken);
+
   runApp(ProviderScope(child: const App()));
 }
 
