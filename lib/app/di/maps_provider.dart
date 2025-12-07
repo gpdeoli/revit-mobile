@@ -1,9 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:revit_mobile/app/di/providers.dart';
 import 'package:revit_mobile/src/maps/data/datasources/directions_service.dart';
 import 'package:revit_mobile/src/maps/data/datasources/geocoding_service.dart';
+import 'package:revit_mobile/src/maps/data/datasources/websocket_service.dart';
 import 'package:revit_mobile/src/maps/data/repositories/remote_map_repository.dart';
+import 'package:revit_mobile/src/maps/data/repositories/remote_websocket_repository.dart';
 import 'package:revit_mobile/src/maps/domain/repositories/map_repository.dart';
+import 'package:revit_mobile/src/maps/domain/repositories/websocket_repository.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_state.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_viewmodel.dart';
 
@@ -37,6 +41,14 @@ final mapsRepositoryProvider = Provider<MapRepository>(
     ref.read(_geocodingServiceProvider),
     ref.read(_directionsServiceProvider),
   ),
+);
+
+final _webSocketServiceProvider = Provider<WebSocketService>(
+  (ref) => WebSocketService(ref.read(secureStorageProvider)),
+);
+
+final webSocketRepositoryProvider = Provider<WebSocketRepository>(
+  (ref) => RemoteWebSocketRepository(ref.read(_webSocketServiceProvider)),
 );
 
 final mapVMProvider = NotifierProvider<MapsViewModel, MapState>(

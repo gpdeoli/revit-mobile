@@ -1,5 +1,6 @@
 import 'package:revit_mobile/src/maps/domain/place.dart';
 import 'package:revit_mobile/src/maps/domain/route_path.dart';
+import 'package:revit_mobile/src/maps/domain/user_location.dart';
 
 class MapState {
   final String placeQuery;
@@ -11,6 +12,8 @@ class MapState {
   final bool ignoreCameraMove;
   final String? errorGettingRoute;
   final String? errorSearchingPlaces;
+  final String? errorWebSocketConnection;
+  final Map<int, UserLocation> nearbyUsers;
 
   MapState({
     required this.placeQuery,
@@ -22,6 +25,8 @@ class MapState {
     required this.ignoreCameraMove,
     required this.errorGettingRoute,
     required this.errorSearchingPlaces,
+    required this.errorWebSocketConnection,
+    required this.nearbyUsers,
   });
 
   factory MapState.initial() => MapState(
@@ -34,6 +39,8 @@ class MapState {
     ignoreCameraMove: false,
     errorGettingRoute: null,
     errorSearchingPlaces: null,
+    errorWebSocketConnection: null,
+    nearbyUsers: {},
   );
 
   MapState copyWith({
@@ -46,6 +53,8 @@ class MapState {
     bool? ignoreCameraMove,
     String? errorGettingRoute,
     String? errorSearchingPlaces,
+    String? errorWebSocketConnection,
+    Map<int, UserLocation>? nearbyUsers,
   }) {
     return MapState(
       placeQuery: placeQuery ?? this.placeQuery,
@@ -57,6 +66,9 @@ class MapState {
       ignoreCameraMove: ignoreCameraMove ?? this.ignoreCameraMove,
       errorGettingRoute: errorGettingRoute ?? this.errorGettingRoute,
       errorSearchingPlaces: errorSearchingPlaces ?? this.errorSearchingPlaces,
+      errorWebSocketConnection:
+          errorWebSocketConnection ?? this.errorWebSocketConnection,
+      nearbyUsers: nearbyUsers ?? this.nearbyUsers,
     );
   }
 }

@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart' as gl;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:revit_mobile/app/di/maps_provider.dart';
+import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/maps/domain/place.dart';
+import 'package:revit_mobile/src/maps/domain/user_location.dart';
 import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
@@ -22,6 +24,8 @@ class _MapsPageState extends ConsumerState<MapsPage> {
   MapboxMap? map;
   final TextEditingController _searchController = TextEditingController();
   PointAnnotationManager? annotationManager;
+  CircleAnnotationManager? userAnnotationManager;
+  final Set<String> _userAnnotationIds = {};
 
   StreamSubscription? userPositionStream;
 
@@ -56,6 +60,8 @@ class _MapsPageState extends ConsumerState<MapsPage> {
 
     _listenToSearchPlacesError();
     _listenToGetRouteError();
+    _listenToWebSocketError();
+    _listenToNearbyUsers();
 
     return Stack(
       alignment: Alignment.topCenter,
@@ -129,6 +135,8 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     map?.setOnMapMoveListener(_onMapMoved);
 
     annotationManager = await map?.annotations.createPointAnnotationManager();
+    userAnnotationManager = await map?.annotations
+        .createCircleAnnotationManager();
   }
 
   Future<void> _setupPositionTracking() async {
@@ -155,9 +163,21 @@ class _MapsPageState extends ConsumerState<MapsPage> {
       );
     }
 
+    // Get initial position and send to WebSocket
+    final initialPosition = await gl.Geolocator.getCurrentPosition();
+    ref
+        .read(mapVMProvider.notifier)
+        .sendUserLocationIfNeeded(
+          initialPosition.latitude,
+          initialPosition.longitude,
+        );
+
     gl.LocationSettings locationSettings = gl.LocationSettings(
       accuracy: gl.LocationAccuracy.bestForNavigation,
-      distanceFilter: 50,
+      distanceFilter: const int.fromEnvironment(
+        "DISTANCE_FILTER",
+        defaultValue: 50,
+      ),
     );
 
     userPositionStream?.cancel();
@@ -165,16 +185,21 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         gl.Geolocator.getPositionStream(
           locationSettings: locationSettings,
         ).listen((gl.Position position) {
+          ref
+              .read(mapVMProvider.notifier)
+              .sendUserLocationIfNeeded(position.latitude, position.longitude);
+
           if (!ref.read(mapVMProvider).followUser) return;
 
           ref.read(mapVMProvider.notifier).setIgnoreCameraMove(true);
-          map?.setCamera(
+          map?.flyTo(
             CameraOptions(
               center: Point(
                 coordinates: Position(position.longitude, position.latitude),
               ),
               zoom: 17,
             ),
+            null,
           );
         });
 
@@ -207,6 +232,26 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         if (next != null) {
           CustomSnackbar.show(context, next, isError: true);
         }
+      },
+    );
+  }
+
+  void _listenToWebSocketError() {
+    ref.listen<String?>(
+      mapVMProvider.select((state) => state.errorWebSocketConnection),
+      (previous, next) {
+        if (next != null && next != previous) {
+          CustomSnackbar.show(context, next, isError: true);
+        }
+      },
+    );
+  }
+
+  void _listenToNearbyUsers() {
+    ref.listen<Map<int, UserLocation>>(
+      mapVMProvider.select((state) => state.nearbyUsers),
+      (previous, next) {
+        _updateNearbyUsersOnMap(next);
       },
     );
   }
@@ -267,5 +312,46 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     if (ref.read(mapVMProvider).ignoreCameraMove) return;
 
     ref.read(mapVMProvider.notifier).setFollowUser(false);
+  }
+
+  Future<void> _updateNearbyUsersOnMap(
+    Map<int, UserLocation> nearbyUsers,
+  ) async {
+    if (userAnnotationManager == null || map == null) return;
+
+    try {
+      await userAnnotationManager?.deleteAll();
+      _userAnnotationIds.clear();
+
+      if (nearbyUsers.isEmpty) return;
+
+      for (final userLocation in nearbyUsers.values) {
+        final point = Point(
+          coordinates: Position(userLocation.lng, userLocation.lat),
+        );
+
+        try {
+          final annotationId = await userAnnotationManager?.create(
+            CircleAnnotationOptions(
+              geometry: point,
+              circleRadius: 8.0,
+              circleColor: AppColors.blue400.toARGB32(),
+              circleStrokeColor: Colors.white.toARGB32(),
+              circleStrokeWidth: 2.0,
+            ),
+          );
+
+          if (annotationId != null) {
+            _userAnnotationIds.add(annotationId.toString());
+          }
+        } catch (e) {
+          print(
+            'Erro ao criar anotação para usuário ${userLocation.userId}: $e',
+          );
+        }
+      }
+    } catch (e) {
+      print('Erro ao atualizar marcadores de usuários: $e');
+    }
   }
 }
