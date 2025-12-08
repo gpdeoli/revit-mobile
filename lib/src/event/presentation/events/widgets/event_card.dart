@@ -32,6 +32,7 @@ class _EventCardState extends State<EventCard> {
   @override
   Widget build(BuildContext context) {
     final themeExtension = Theme.of(context).extension<AppThemeExtension>();
+    final colorScheme = Theme.of(context).colorScheme;
     final friendsAvatars = widget.event.friendsSubscribers
         .map((f) => f.profilePic)
         .toList();
@@ -98,7 +99,7 @@ class _EventCardState extends State<EventCard> {
                   style: GoogleFonts.inter(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 12.h),

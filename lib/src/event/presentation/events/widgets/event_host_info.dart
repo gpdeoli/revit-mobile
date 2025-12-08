@@ -15,6 +15,7 @@ class EventHostInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeExtension = Theme.of(context).extension<AppThemeExtension>();
+    final colorScheme = Theme.of(context).colorScheme;
 
     if (group != null) {
       return Padding(
@@ -26,7 +27,10 @@ class EventHostInfo extends StatelessWidget {
             Expanded(
               child: Text(
                 group!.name,
-                style: GoogleFonts.inter(fontSize: 14.sp, color: Colors.white),
+                style: GoogleFonts.inter(
+                  fontSize: 14.sp,
+                  color: colorScheme.onSurface,
+                ),
               ),
             ),
           ],
@@ -48,14 +52,21 @@ class EventHostInfo extends StatelessWidget {
                 150,
               ),
               child: host!.profilePic == null
-                  ? Icon(Icons.person, size: 12.r, color: Colors.white70)
+                  ? Icon(
+                      Icons.person,
+                      size: 12.r,
+                      color: colorScheme.onSurface.withAlpha(150),
+                    )
                   : null,
             ),
             SizedBox(width: 8.w),
             Expanded(
               child: Text(
                 host!.nickname,
-                style: GoogleFonts.inter(fontSize: 14.sp, color: Colors.white),
+                style: GoogleFonts.inter(
+                  fontSize: 14.sp,
+                  color: colorScheme.onSurface,
+                ),
               ),
             ),
           ],
