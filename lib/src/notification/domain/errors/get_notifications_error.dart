@@ -1,0 +1,6 @@
+enum GetNotificationsError {
+  serverError,
+  unknown,
+}
+
+

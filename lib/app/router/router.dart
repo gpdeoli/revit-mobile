@@ -23,6 +23,7 @@ import 'package:revit_mobile/src/event/presentation/create_event/create_event_fo
 import 'package:revit_mobile/src/event/presentation/event_details/event_details_page.dart';
 import 'package:revit_mobile/src/event/presentation/event_subscribers/event_subscribers_page.dart';
 import 'package:revit_mobile/src/event/domain/event.dart';
+import 'package:revit_mobile/src/notification/presentation/notifications_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -140,6 +141,11 @@ class AppRouter {
                 currenteUserRole: currentUserRole,
               );
             },
+          ),
+          GoRoute(
+            name: Routes.notifications,
+            path: '/notifications',
+            builder: (context, state) => const NotificationsPage(),
           ),
         ],
       ),
