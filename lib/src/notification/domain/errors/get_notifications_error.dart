@@ -1,6 +1,1 @@
-enum GetNotificationsError {
-  serverError,
-  unknown,
-}
-
-
+enum GetNotificationsError { serverError, unknown }

@@ -24,6 +24,9 @@ import 'package:revit_mobile/src/event/presentation/event_details/event_details_
 import 'package:revit_mobile/src/event/presentation/event_subscribers/event_subscribers_page.dart';
 import 'package:revit_mobile/src/event/domain/event.dart';
 import 'package:revit_mobile/src/notification/presentation/notifications_page.dart';
+import 'package:revit_mobile/src/profile/presentation/profile_page.dart';
+import 'package:revit_mobile/src/profile/presentation/search_users_page.dart';
+import 'package:revit_mobile/src/profile/presentation/vehicles_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -146,6 +149,21 @@ class AppRouter {
             name: Routes.notifications,
             path: '/notifications',
             builder: (context, state) => const NotificationsPage(),
+          ),
+          GoRoute(
+            name: Routes.profile,
+            path: '/profile',
+            builder: (context, state) => const ProfilePage(),
+          ),
+          GoRoute(
+            name: Routes.vehicles,
+            path: '/vehicles',
+            builder: (context, state) => const VehiclesPage(),
+          ),
+          GoRoute(
+            name: Routes.searchUsers,
+            path: '/search-users',
+            builder: (context, state) => const SearchUsersPage(),
           ),
         ],
       ),

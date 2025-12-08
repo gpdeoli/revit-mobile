@@ -25,12 +25,12 @@ class FriendshipRequestCard extends StatelessWidget {
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: colorScheme.onSurface.withOpacity(0.1),
+          color: colorScheme.onSurface.withAlpha(25),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha(127),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -49,7 +49,7 @@ class FriendshipRequestCard extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     AppColors.orange500,
-                    AppColors.orange500.withOpacity(0.7),
+                    AppColors.orange500.withAlpha(179),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -86,7 +86,7 @@ class FriendshipRequestCard extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w400,
-                      color: colorScheme.onSurface.withOpacity(0.7),
+                      color: colorScheme.onSurface.withAlpha(179),
                     ),
                   ),
                 ],
@@ -125,7 +125,7 @@ class FriendshipRequestCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: colorScheme.surface,
                     border: Border.all(
-                      color: colorScheme.onSurface.withOpacity(0.2),
+                      color: colorScheme.onSurface.withAlpha(51),
                     ),
                     shape: BoxShape.circle,
                   ),
@@ -136,7 +136,7 @@ class FriendshipRequestCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20.r),
                       child: Icon(
                         Icons.close,
-                        color: colorScheme.onSurface.withOpacity(0.7),
+                        color: colorScheme.onSurface.withAlpha(179),
                         size: 24.sp,
                       ),
                     ),
@@ -155,18 +155,10 @@ class FriendshipRequestCard extends StatelessWidget {
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
-          colors: [
-            AppColors.orange500,
-            AppColors.orange500,
-          ],
+          colors: [AppColors.orange500, AppColors.orange500],
         ),
       ),
-      child: Icon(
-        Icons.person,
-        color: Colors.white,
-        size: 28.sp,
-      ),
+      child: Icon(Icons.person, color: Colors.white, size: 28.sp),
     );
   }
 }
-

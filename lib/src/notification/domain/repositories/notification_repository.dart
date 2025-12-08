@@ -7,13 +7,15 @@ import 'package:revit_mobile/src/utils/result.dart';
 
 abstract class INotificationRepository {
   Future<Result<FriendshipRequestsResponse, GetNotificationsError>>
-      fetchFriendshipRequests(NotificationFilters filters);
+  fetchFriendshipRequests(NotificationFilters filters);
 
-  Future<Result<GroupInvitesResponse, GetNotificationsError>>
-      fetchGroupInvites(NotificationFilters filters);
+  Future<Result<GroupInvitesResponse, GetNotificationsError>> fetchGroupInvites(
+    NotificationFilters filters,
+  );
 
-  Future<Result<EventInvitesResponse, GetNotificationsError>>
-      fetchEventInvites(NotificationFilters filters);
+  Future<Result<EventInvitesResponse, GetNotificationsError>> fetchEventInvites(
+    NotificationFilters filters,
+  );
 
   Future<Result<void, GetNotificationsError>> respondToFriendshipRequest(
     int requestId,
@@ -30,5 +32,3 @@ abstract class INotificationRepository {
     String answer,
   );
 }
-
-

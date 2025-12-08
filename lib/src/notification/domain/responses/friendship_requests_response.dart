@@ -14,12 +14,12 @@ class FriendshipRequestsResponse {
   factory FriendshipRequestsResponse.fromJson(Map<String, dynamic> json) {
     return FriendshipRequestsResponse(
       requests: (json['requests'] as List<dynamic>)
-          .map((item) => FriendshipRequest.fromJson(item as Map<String, dynamic>))
+          .map(
+            (item) => FriendshipRequest.fromJson(item as Map<String, dynamic>),
+          )
           .toList(),
       currentPage: json['currentPage'] as int,
       totalPages: json['totalPages'] as int,
     );
   }
 }
-
-

@@ -1,22 +1,23 @@
 import 'package:revit_mobile/infrastructure/network/api_client.dart';
-import 'package:revit_mobile/src/auth/domain/models/auth_tokens_data.dart';
+import 'package:revit_mobile/src/auth/domain/models/auth_tokens.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/reset_pass_error.dart';
 import 'package:revit_mobile/src/auth/domain/models/errors/sign_up_errors.dart';
 import 'package:revit_mobile/src/auth/domain/models/request_reset_pass_credentials.dart';
 import 'package:revit_mobile/src/auth/domain/models/reset_pass_data.dart';
 import 'package:revit_mobile/src/auth/domain/models/sign_up_data.dart';
 import 'package:revit_mobile/src/auth/domain/models/login_credentials.dart';
+import 'package:revit_mobile/src/auth/domain/models/response/login_response.dart';
 
 class AuthService {
   AuthService(this._apiClient);
 
   final ApiClient _apiClient;
 
-  Future<AuthTokens> login(LoginCredentials credentials) async {
+  Future<LoginResponse> login(LoginCredentials credentials) async {
     final response = await _apiClient.post(
       '/auth/login',
       body: credentials.toJson(),
-      fromJson: (json) => AuthTokens.fromJson(json),
+      fromJson: (json) => LoginResponse.fromJson(json),
     );
 
     return response.data;

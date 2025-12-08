@@ -22,8 +22,15 @@ class RemoAuthRepository extends IAuthRepository {
   @override
   Future<Result<void, LoginErrors>> login(LoginCredentials credentials) async {
     try {
-      final tokens = await _authService.login(credentials);
-      await _secureStorage.writeTokens(tokens.accessToken, tokens.refreshToken);
+      final loginResponse = await _authService.login(credentials);
+      await _secureStorage.writeTokens(
+        loginResponse.tokens.accessToken,
+        loginResponse.tokens.refreshToken,
+        id: loginResponse.id,
+        profilePicUrl: loginResponse.profilePicUrl,
+        name: loginResponse.name,
+        nickname: loginResponse.nickname,
+      );
       return Result.success(null);
     } on RequestException catch (err) {
       return _returnFailure(err.statusCode);

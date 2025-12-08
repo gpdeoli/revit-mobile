@@ -26,14 +26,16 @@ class GroupInviteCard extends StatelessWidget {
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: themeExtension?.groupRelatedColor?.withOpacity(0.3) ??
-              colorScheme.onSurface.withOpacity(0.1),
+          color:
+              themeExtension?.groupRelatedColor?.withAlpha(77) ??
+              colorScheme.onSurface.withAlpha(26),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: (themeExtension?.groupRelatedColor ?? Colors.blue)
-                .withOpacity(0.1),
+            color: (themeExtension?.groupRelatedColor ?? Colors.blue).withAlpha(
+              26,
+            ),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -50,7 +52,7 @@ class GroupInviteCard extends StatelessWidget {
             child: Container(
               height: 120.h,
               width: double.infinity,
-              color: themeExtension?.groupRelatedColor?.withOpacity(0.1),
+              color: themeExtension?.groupRelatedColor?.withAlpha(26),
               child: invite.groupMainPhoto != null
                   ? Image.network(
                       invite.groupMainPhoto!,
@@ -95,7 +97,7 @@ class GroupInviteCard extends StatelessWidget {
                     Icon(
                       Icons.person_outline,
                       size: 16.sp,
-                      color: colorScheme.onSurface.withOpacity(0.6),
+                      color: colorScheme.onSurface.withAlpha(153),
                     ),
                     SizedBox(width: 4.w),
                     Text(
@@ -103,7 +105,7 @@ class GroupInviteCard extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w400,
-                        color: colorScheme.onSurface.withOpacity(0.7),
+                        color: colorScheme.onSurface.withAlpha(179),
                       ),
                     ),
                   ],
@@ -139,7 +141,7 @@ class GroupInviteCard extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           padding: EdgeInsets.symmetric(vertical: 12.h),
                           side: BorderSide(
-                            color: colorScheme.onSurface.withOpacity(0.3),
+                            color: colorScheme.onSurface.withAlpha(77),
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),
@@ -173,10 +175,10 @@ class GroupInviteCard extends StatelessWidget {
       child: Icon(
         Icons.group,
         size: 48.sp,
-        color: themeExtension?.groupRelatedColor?.withOpacity(0.5) ??
-            Colors.blue.withOpacity(0.5),
+        color:
+            themeExtension?.groupRelatedColor?.withAlpha(128) ??
+            Colors.blue.withAlpha(128),
       ),
     );
   }
 }
-
