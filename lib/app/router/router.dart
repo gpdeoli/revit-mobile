@@ -26,7 +26,7 @@ import 'package:revit_mobile/src/event/domain/event.dart';
 import 'package:revit_mobile/src/notification/presentation/notifications_page.dart';
 import 'package:revit_mobile/src/profile/presentation/profile_page.dart';
 import 'package:revit_mobile/src/profile/presentation/search_users_page.dart';
-import 'package:revit_mobile/src/profile/presentation/vehicles_page.dart';
+import 'package:revit_mobile/src/vehicle/presentation/vehicles_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(

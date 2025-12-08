@@ -1,0 +1,5 @@
+enum GetVehiclesError {
+  serverError,
+  unknown,
+}
+
