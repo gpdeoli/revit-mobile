@@ -23,5 +23,6 @@ class Routes {
   static const notifications = "notifications";
   static const profile = "profile";
   static const vehicles = "vehicles";
+  static const createVehicle = "create-vehicle";
   static const searchUsers = "search-users";
 }
