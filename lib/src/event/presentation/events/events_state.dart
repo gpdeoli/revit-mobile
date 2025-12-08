@@ -1,3 +1,4 @@
+import 'package:revit_mobile/src/city/domain/city.dart';
 import 'package:revit_mobile/src/event/domain/event.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
 
@@ -10,6 +11,7 @@ class EventsState {
     this.totalPages = 1,
     this.errorMessage,
     this.canceledEvents = const {},
+    this.suggestedCities = const [],
   });
 
   final List<Event> events;
@@ -19,6 +21,7 @@ class EventsState {
   final bool isLoadingMore;
   final String? errorMessage;
   final Map<int, bool> canceledEvents;
+  final List<City> suggestedCities;
 
   EventsState copyWith({
     List<Event>? events,
@@ -28,6 +31,7 @@ class EventsState {
     bool? isLoadingMore,
     String? errorMessage,
     Map<int, bool>? canceledEvents,
+    List<City>? suggestedCities,
   }) {
     return EventsState(
       events: events ?? this.events,
@@ -37,6 +41,7 @@ class EventsState {
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       errorMessage: errorMessage ?? this.errorMessage,
       canceledEvents: canceledEvents ?? this.canceledEvents,
+      suggestedCities: suggestedCities ?? this.suggestedCities,
     );
   }
 

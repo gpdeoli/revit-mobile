@@ -1,14 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart' as gl;
 import 'package:revit_mobile/app/di/event_providers.dart';
+import 'package:revit_mobile/app/di/providers.dart';
+import 'package:revit_mobile/src/city/domain/input/get_cities_filters.dart';
+import 'package:revit_mobile/src/city/domain/input/get_nearby_cities_filters.dart';
 import 'package:revit_mobile/src/event/domain/errors/cancel_event_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/get_events_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/subscribe_event_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/unsubscribe_event_error.dart';
+import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
 import 'package:revit_mobile/src/event/presentation/events/events_state.dart';
+import 'package:revit_mobile/src/group/domain/group.dart';
 
 class EventsViewModel extends Notifier<EventsState> {
   late final _eventRepository = ref.read(eventRepositoryProvider);
+  late final _cityRepository = ref.read(cityRepositoryProvider);
 
   @override
   EventsState build() {
@@ -20,21 +26,45 @@ class EventsViewModel extends Notifier<EventsState> {
     state = state.copyWith(isLoading: true);
     try {
       final position = await gl.Geolocator.getCurrentPosition();
-      await loadEvents(
-        latitude: position.latitude,
-        longitude: position.longitude,
+
+      // Buscar cidades próximas usando a localização
+      final nearbyCitiesResult = await _cityRepository.fetchNearbyCities(
+        GetNearbyCitiesFilters(
+          latitude: position.latitude,
+          longitude: position.longitude,
+        ),
+      );
+
+      nearbyCitiesResult.when(
+        success: (cities) {
+          if (cities.isNotEmpty) {
+            final nearestCity = cities.first;
+            loadEvents(cityId: nearestCity.id);
+          } else {
+            loadEvents();
+          }
+        },
+        failure: (_) {
+          loadEvents();
+        },
       );
     } catch (_) {
       await loadEvents();
     }
   }
 
-  Future<void> loadEvents({double? latitude, double? longitude}) async {
+  Future<void> loadEvents({int? cityId}) async {
     state = state.copyWith(errorMessage: null);
 
-    final filters = state.filters.copyWith(
-      latitude: latitude,
-      longitude: longitude,
+    // Criar filtros sem latitude/longitude, mas com cityId se fornecido
+    // Usar os valores atuais dos outros filtros, mas remover lat/long
+    final filters = EventFilters(
+      name: state.filters.name,
+      fromDate: state.filters.fromDate,
+      toDate: state.filters.toDate,
+      cityId: cityId ?? state.filters.cityId,
+      type: state.filters.type,
+      limit: state.filters.limit,
       page: 1,
     );
 
@@ -55,6 +85,42 @@ class EventsViewModel extends Notifier<EventsState> {
       },
     );
   }
+
+  void setFilters({
+    String? name,
+    DateTime? fromDate,
+    DateTime? toDate,
+    int? cityId,
+    MemberType? type,
+  }) {
+    final newFilters = state.filters.copyWith(
+      name: name,
+      fromDate: fromDate,
+      toDate: toDate,
+      cityId: cityId,
+      type: type,
+      page: 1,
+    );
+
+    state = state.copyWith(filters: newFilters);
+  }
+
+  void queryCities(String cityName) async {
+    final result = await _cityRepository.fetchCities(
+      GetCitiesFilters(name: cityName),
+    );
+
+    result.when(
+      success: (cities) {
+        state = state.copyWith(suggestedCities: cities);
+      },
+      failure: (_) {
+        state = state.copyWith(suggestedCities: const []);
+      },
+    );
+  }
+
+  void resetFilters() => state = state.copyWith(filters: const EventFilters());
 
   Future<void> loadMoreEvents() async {
     final currentPage = state.filters.page;
@@ -183,10 +249,7 @@ class EventsViewModel extends Notifier<EventsState> {
       success: (_) {
         state = state.copyWith(
           errorMessage: null,
-          canceledEvents: {
-            ...state.canceledEvents,
-            eventId: true,
-          },
+          canceledEvents: {...state.canceledEvents, eventId: true},
         );
         // Recarregar eventos para atualizar o estado
         loadEvents();
