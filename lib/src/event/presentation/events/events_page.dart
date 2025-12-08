@@ -61,51 +61,55 @@ class _EventsPageState extends ConsumerState<EventsPage> {
       );
     }
 
-    if (state.events.isEmpty) {
-      return const _EmptyEvents();
-    }
-
     return Stack(
       children: [
-        ListView.separated(
-          controller: _scrollController,
-          padding: EdgeInsets.all(16.r),
-          itemCount: state.events.length + 1,
-          separatorBuilder: (_, __) => SizedBox(height: 20.h),
-          itemBuilder: (context, index) {
-            if (index >= state.events.length) {
-              if (state.isLoadingMore) {
-                return Padding(
-                  padding: EdgeInsets.all(20.r),
-                  child: const Center(child: CircularProgressIndicator()),
-                );
-              }
+        if (state.events.isEmpty)
+          const _EmptyEvents()
+        else
+          ListView.separated(
+            controller: _scrollController,
+            padding: EdgeInsets.all(16.r),
+            itemCount: state.events.length + 1,
+            separatorBuilder: (_, __) => SizedBox(height: 20.h),
+            itemBuilder: (context, index) {
+              if (index >= state.events.length) {
+                if (state.isLoadingMore) {
+                  return Padding(
+                    padding: EdgeInsets.all(20.r),
+                    child: const Center(child: CircularProgressIndicator()),
+                  );
+                }
 
-              if (state.totalPages == state.filters.page) {
-                return Padding(
-                  padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
-                  child: const Center(
-                    child: Text(
-                      "Não há mais eventos para exibir",
-                      style: TextStyle(color: Colors.grey),
+                if (state.totalPages == state.filters.page) {
+                  return Padding(
+                    padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
+                    child: const Center(
+                      child: Text(
+                        "Não há mais eventos para exibir",
+                        style: TextStyle(color: Colors.grey),
+                      ),
                     ),
-                  ),
-                );
+                  );
+                }
+
+                return const SizedBox.shrink();
               }
 
-              return const SizedBox.shrink();
-            }
-
-            final event = state.events[index];
-            return EventCard(
-              event: event,
-              isGoing: event.memberRole != null,
-              onSubscribe: () => ref
-                  .read(eventsVMProvider.notifier)
-                  .subscribeToEvent(event.id),
-            );
-          },
-        ),
+              final event = state.events[index];
+              return EventCard(
+                event: event,
+                isGoing: event.memberRole != null,
+                onSubscribe: () => ref
+                    .read(eventsVMProvider.notifier)
+                    .subscribeToEvent(event.id),
+                onPressed: () => context.pushNamed(
+                  Routes.eventDetails,
+                  pathParameters: {'eventId': event.id.toString()},
+                  extra: event,
+                ),
+              );
+            },
+          ),
         Positioned(
           bottom: 10.h,
           right: 5.w,

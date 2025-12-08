@@ -2,12 +2,18 @@ import 'dart:io';
 
 import 'package:revit_mobile/infrastructure/network/request_exception.dart';
 import 'package:revit_mobile/src/event/data/datasources/event_service.dart';
+import 'package:revit_mobile/src/event/domain/errors/cancel_event_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/create_event_error.dart';
+import 'package:revit_mobile/src/event/domain/errors/get_event_subscribers_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/get_events_error.dart';
+import 'package:revit_mobile/src/event/domain/errors/remove_event_subscriber_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/subscribe_event_error.dart';
+import 'package:revit_mobile/src/event/domain/errors/unsubscribe_event_error.dart';
 import 'package:revit_mobile/src/event/domain/inputs/create_event_data.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
+import 'package:revit_mobile/src/event/domain/inputs/event_subscribers_filters.dart';
 import 'package:revit_mobile/src/event/domain/repositories/event_repository.dart';
+import 'package:revit_mobile/src/event/domain/responses/get_event_subscribers_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_events_response.dart';
 import 'package:revit_mobile/src/shared/datasource/s3_service.dart';
 import 'package:revit_mobile/src/shared/domain/image_mimetypes.dart';
@@ -53,6 +59,25 @@ class RemoteEventRepository implements EventRepository {
   }
 
   @override
+  Future<Result<void, UnsubscribeEventError>> unsubscribeFromEvent(
+    int eventId,
+  ) async {
+    try {
+      await _eventService.unsubscribeFromEvent(eventId);
+      return Result.success(null);
+    } on RequestException catch (e) {
+      if (e.statusCode == 404) {
+        return Result.failure(UnsubscribeEventError.notFound);
+      } else if (e.statusCode == 403) {
+        return Result.failure(UnsubscribeEventError.forbidden);
+      }
+      return Result.failure(UnsubscribeEventError.serverError);
+    } catch (_) {
+      return Result.failure(UnsubscribeEventError.unknown);
+    }
+  }
+
+  @override
   Future<Result<void, CreateEventError>> createEvent(
     CreateEventData data,
   ) async {
@@ -60,22 +85,28 @@ class RemoteEventRepository implements EventRepository {
       final response = await _eventService.createEvent(data);
 
       final photoPresignedUrl = response.presignedPhotoUrl;
+      final hasPhoto =
+          photoPresignedUrl != null &&
+          data.photoImage != null &&
+          data.photoContentType != null;
 
-      final uploadSuccess = await _uploadPhotoImage(
-        url: photoPresignedUrl,
-        file: data.photoImage,
-        mimeType: data.photoContentType?.mimeType,
-      );
+      if (hasPhoto) {
+        final uploadSuccess = await _uploadPhotoImage(
+          url: photoPresignedUrl,
+          file: data.photoImage,
+          mimeType: data.photoContentType?.mimeType,
+        );
 
-      if (!uploadSuccess) {
-        return Result.failure(CreateEventError.imageNotUploaded);
-      }
+        if (!uploadSuccess) {
+          return Result.failure(CreateEventError.imageNotUploaded);
+        }
 
-      try {
-        final confirmEventPhotoData = response.toConfirmEventPhoto();
-        await _eventService.confirmEventPhoto(confirmEventPhotoData);
-      } catch (_) {
-        return Result.failure(CreateEventError.imageNotUploaded);
+        try {
+          final confirmEventPhotoData = response.toConfirmEventPhoto();
+          await _eventService.confirmEventPhoto(confirmEventPhotoData);
+        } catch (_) {
+          return Result.failure(CreateEventError.imageNotUploaded);
+        }
       }
 
       return Result.success(null);
@@ -100,5 +131,59 @@ class RemoteEventRepository implements EventRepository {
       file: file,
       mimeType: mimeType,
     );
+  }
+
+  @override
+  Future<Result<GetEventSubscribersResponse, GetEventSubscribersError>>
+  fetchEventSubscribers(int eventId, EventSubscribersFilters filters) async {
+    try {
+      final response = await _eventService.fetchEventSubscribers(
+        eventId,
+        filters.toQueryParameters(),
+      );
+      return Result.success(response);
+    } on RequestException catch (e) {
+      if (e.statusCode == 403) {
+        return Result.failure(GetEventSubscribersError.forbidden);
+      }
+      return Result.failure(GetEventSubscribersError.serverError);
+    } catch (_) {
+      return Result.failure(GetEventSubscribersError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, RemoveEventSubscriberError>> removeEventSubscriber(
+    int eventId,
+    int subscriberId,
+  ) async {
+    try {
+      await _eventService.removeEventSubscriber(eventId, subscriberId);
+      return Result.success(null);
+    } on RequestException catch (e) {
+      if (e.statusCode == 403) {
+        return Result.failure(RemoveEventSubscriberError.forbidden);
+      }
+      return Result.failure(RemoveEventSubscriberError.serverError);
+    } catch (_) {
+      return Result.failure(RemoveEventSubscriberError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, CancelEventError>> cancelEvent(int eventId) async {
+    try {
+      await _eventService.cancelEvent(eventId);
+      return Result.success(null);
+    } on RequestException catch (e) {
+      if (e.statusCode == 404) {
+        return Result.failure(CancelEventError.notFound);
+      } else if (e.statusCode == 403) {
+        return Result.failure(CancelEventError.forbidden);
+      }
+      return Result.failure(CancelEventError.serverError);
+    } catch (_) {
+      return Result.failure(CancelEventError.unknown);
+    }
   }
 }

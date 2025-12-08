@@ -18,6 +18,8 @@ class Routes {
 
   static const events = "events";
   static const createEvent = "event-create";
+  static const eventDetails = "event-details";
+  static const eventSubscribers = "event-subscribers";
   static const notifications = "notifications";
   static const profile = "profile";
 }

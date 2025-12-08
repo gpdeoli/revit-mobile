@@ -20,6 +20,9 @@ import 'package:revit_mobile/src/shared/widgets/base_layout.dart';
 import 'package:revit_mobile/src/explore/explore_page_layout.dart';
 import 'package:revit_mobile/src/event/presentation/events/events_page.dart';
 import 'package:revit_mobile/src/event/presentation/create_event/create_event_form_page.dart';
+import 'package:revit_mobile/src/event/presentation/event_details/event_details_page.dart';
+import 'package:revit_mobile/src/event/presentation/event_subscribers/event_subscribers_page.dart';
+import 'package:revit_mobile/src/event/domain/event.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -97,6 +100,26 @@ class AppRouter {
             name: Routes.createEvent,
             path: '/event/create',
             builder: (context, state) => CreateEventFormPage(),
+          ),
+          GoRoute(
+            name: Routes.eventDetails,
+            path: '/event/:eventId',
+            builder: (context, state) {
+              final event = state.extra as Event;
+              return EventDetailsPage(event: event);
+            },
+          ),
+          GoRoute(
+            name: Routes.eventSubscribers,
+            path: '/event/:eventId/subscribers',
+            builder: (context, state) {
+              final eventId = state.pathParameters['eventId'] ?? '0';
+              final currentUserRole = state.extra as MemberType?;
+              return EventSubscribersPage(
+                eventId: int.parse(eventId),
+                currentUserRole: currentUserRole,
+              );
+            },
           ),
           GoRoute(
             name: Routes.groupDetails,

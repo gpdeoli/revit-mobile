@@ -160,7 +160,7 @@ class _EventCardState extends State<EventCard> {
                     Expanded(
                       child: OutlinedButton(
                         onPressed: widget.onPressed,
-                        child: Text('Detalhes'),
+                        child: const Text('Detalhes'),
                       ),
                     ),
                   ],

@@ -6,6 +6,8 @@ import 'package:revit_mobile/src/event/data/repositories/remote_event_repository
 import 'package:revit_mobile/src/event/domain/repositories/event_repository.dart';
 import 'package:revit_mobile/src/event/presentation/create_event/create_event_state.dart';
 import 'package:revit_mobile/src/event/presentation/create_event/create_event_viewmodel.dart';
+import 'package:revit_mobile/src/event/presentation/event_subscribers/event_subscribers_state.dart';
+import 'package:revit_mobile/src/event/presentation/event_subscribers/event_subscribers_viewmodel.dart';
 import 'package:revit_mobile/src/event/presentation/events/events_state.dart';
 import 'package:revit_mobile/src/event/presentation/events/events_viewmodel.dart';
 
@@ -28,4 +30,9 @@ final eventsVMProvider =
 final createEventVMProvider =
     NotifierProvider.autoDispose<CreateEventViewModel, CreateEventState>(
       CreateEventViewModel.new,
+    );
+
+final eventSubscribersVMProvider = NotifierProvider.autoDispose
+    .family<EventSubscribersViewModel, EventSubscribersState, int>(
+      EventSubscribersViewModel.new,
     );

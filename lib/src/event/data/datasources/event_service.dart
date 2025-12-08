@@ -3,6 +3,7 @@ import 'package:revit_mobile/src/event/data/models/confirm_event_photo.dart';
 import 'package:revit_mobile/src/event/data/models/created_event_response.dart';
 import 'package:revit_mobile/src/event/domain/inputs/create_event_data.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
+import 'package:revit_mobile/src/event/domain/responses/get_event_subscribers_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_events_response.dart';
 
 class EventService {
@@ -28,6 +29,13 @@ class EventService {
     );
   }
 
+  Future<void> unsubscribeFromEvent(int eventId) async {
+    await _apiClient.delete(
+      '/event/$eventId/subscriber',
+      fromJson: (_) => null,
+    );
+  }
+
   Future<CreatedEventResponse> createEvent(CreateEventData data) async {
     final response = await _apiClient.post(
       '/event',
@@ -44,5 +52,29 @@ class EventService {
       body: data.toJson(),
       fromJson: (_) => null,
     );
+  }
+
+  Future<GetEventSubscribersResponse> fetchEventSubscribers(
+    int eventId,
+    Map<String, dynamic> queryParams,
+  ) async {
+    final response = await _apiClient.get(
+      '/event/$eventId/subscriber',
+      fromJson: (json) => GetEventSubscribersResponse.fromJson(json),
+      queryParameters: queryParams,
+    );
+
+    return response.data;
+  }
+
+  Future<void> removeEventSubscriber(int eventId, int subscriberId) async {
+    await _apiClient.delete(
+      '/event/$eventId/subscriber/$subscriberId',
+      fromJson: (_) => null,
+    );
+  }
+
+  Future<void> cancelEvent(int eventId) async {
+    await _apiClient.delete('/event/$eventId', fromJson: (_) => null);
   }
 }

@@ -14,7 +14,7 @@ class CreatedEventResponse {
   factory CreatedEventResponse.fromJson(Map<String, dynamic> json) {
     return CreatedEventResponse(
       photoKey: json['key'] as String?,
-      eventId: json['eventId'] as int,
+      eventId: json['eventId'] as int? ?? 0,
       presignedPhotoUrl: json['url'] as String?,
     );
   }

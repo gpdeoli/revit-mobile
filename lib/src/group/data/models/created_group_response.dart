@@ -19,7 +19,7 @@ class CreatedGroupResponse {
     return CreatedGroupResponse(
       bannerKey: json['bannerKey'] as String?,
       mainPhotoKey: json['mainPhotoKey'] as String?,
-      groupId: json['groupId'] as int,
+      groupId: json['groupId'] as int? ?? 0,
       presignedBannerUrl: json['presignedBannerUrl'] as String?,
       presignedMainPhotoUrl: json['presignedMainPhotoUrl'] as String?,
     );

@@ -9,6 +9,7 @@ class EventsState {
     this.isLoadingMore = false,
     this.totalPages = 1,
     this.errorMessage,
+    this.canceledEvents = const {},
   });
 
   final List<Event> events;
@@ -17,6 +18,7 @@ class EventsState {
   final bool isLoading;
   final bool isLoadingMore;
   final String? errorMessage;
+  final Map<int, bool> canceledEvents;
 
   EventsState copyWith({
     List<Event>? events,
@@ -25,6 +27,7 @@ class EventsState {
     int? totalPages,
     bool? isLoadingMore,
     String? errorMessage,
+    Map<int, bool>? canceledEvents,
   }) {
     return EventsState(
       events: events ?? this.events,
@@ -33,6 +36,11 @@ class EventsState {
       totalPages: totalPages ?? this.totalPages,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       errorMessage: errorMessage ?? this.errorMessage,
+      canceledEvents: canceledEvents ?? this.canceledEvents,
     );
+  }
+
+  bool isEventCanceled(int eventId) {
+    return canceledEvents[eventId] ?? false;
   }
 }

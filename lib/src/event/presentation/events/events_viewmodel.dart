@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart' as gl;
 import 'package:revit_mobile/app/di/event_providers.dart';
+import 'package:revit_mobile/src/event/domain/errors/cancel_event_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/get_events_error.dart';
 import 'package:revit_mobile/src/event/domain/errors/subscribe_event_error.dart';
+import 'package:revit_mobile/src/event/domain/errors/unsubscribe_event_error.dart';
 import 'package:revit_mobile/src/event/presentation/events/events_state.dart';
 
 class EventsViewModel extends Notifier<EventsState> {
@@ -125,6 +127,90 @@ class EventsViewModel extends Notifier<EventsState> {
         state = state.copyWith(errorMessage: 'Erro ao conectar ao servidor');
         break;
       case SubscribeEventError.unknown:
+        state = state.copyWith(
+          errorMessage:
+              'Ocorreu um erro inesperado. Tente novamente mais tarde',
+        );
+        break;
+    }
+  }
+
+  Future<void> unsubscribeFromEvent(int eventId) async {
+    state = state.copyWith(errorMessage: null);
+
+    final result = await _eventRepository.unsubscribeFromEvent(eventId);
+
+    result.when(
+      success: (_) {
+        state = state.copyWith(errorMessage: null);
+        loadEvents();
+      },
+      failure: (error) {
+        _mapUnsubscribeErrorToMessage(error);
+      },
+    );
+  }
+
+  void _mapUnsubscribeErrorToMessage(UnsubscribeEventError error) {
+    switch (error) {
+      case UnsubscribeEventError.notFound:
+        state = state.copyWith(errorMessage: 'Evento não encontrado');
+        break;
+      case UnsubscribeEventError.forbidden:
+        state = state.copyWith(
+          errorMessage:
+              'Você não tem permissão para se desinscrever deste evento',
+        );
+        break;
+      case UnsubscribeEventError.serverError:
+        state = state.copyWith(errorMessage: 'Erro ao conectar ao servidor');
+        break;
+      case UnsubscribeEventError.unknown:
+        state = state.copyWith(
+          errorMessage:
+              'Ocorreu um erro inesperado. Tente novamente mais tarde',
+        );
+        break;
+    }
+  }
+
+  Future<void> cancelEvent(int eventId) async {
+    state = state.copyWith(errorMessage: null);
+
+    final result = await _eventRepository.cancelEvent(eventId);
+
+    result.when(
+      success: (_) {
+        state = state.copyWith(
+          errorMessage: null,
+          canceledEvents: {
+            ...state.canceledEvents,
+            eventId: true,
+          },
+        );
+        // Recarregar eventos para atualizar o estado
+        loadEvents();
+      },
+      failure: (error) {
+        _mapCancelEventErrorToMessage(error);
+      },
+    );
+  }
+
+  void _mapCancelEventErrorToMessage(CancelEventError error) {
+    switch (error) {
+      case CancelEventError.notFound:
+        state = state.copyWith(errorMessage: 'Evento não encontrado');
+        break;
+      case CancelEventError.forbidden:
+        state = state.copyWith(
+          errorMessage: 'Você não tem permissão para cancelar este evento',
+        );
+        break;
+      case CancelEventError.serverError:
+        state = state.copyWith(errorMessage: 'Erro ao conectar ao servidor');
+        break;
+      case CancelEventError.unknown:
         state = state.copyWith(
           errorMessage:
               'Ocorreu um erro inesperado. Tente novamente mais tarde',
