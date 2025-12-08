@@ -35,6 +35,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     super.initState();
 
     _searchController.addListener(() {
+      if (!mounted) return;
       ref.read(mapVMProvider.notifier).searchPlaces(_searchController.text);
     });
   }
@@ -163,8 +164,11 @@ class _MapsPageState extends ConsumerState<MapsPage> {
       );
     }
 
-    // Get initial position and send to WebSocket
+    if (!mounted) return;
+
     final initialPosition = await gl.Geolocator.getCurrentPosition();
+    if (!mounted) return;
+
     ref
         .read(mapVMProvider.notifier)
         .sendUserLocationIfNeeded(
@@ -185,9 +189,13 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         gl.Geolocator.getPositionStream(
           locationSettings: locationSettings,
         ).listen((gl.Position position) {
+          if (!mounted) return;
+
           ref
               .read(mapVMProvider.notifier)
               .sendUserLocationIfNeeded(position.latitude, position.longitude);
+
+          if (!mounted) return;
 
           if (!ref.read(mapVMProvider).followUser) return;
 
@@ -203,6 +211,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
           );
         });
 
+    if (!mounted) return;
     ref.read(mapVMProvider.notifier).setIgnoreCameraMove(false);
   }
 
@@ -257,6 +266,8 @@ class _MapsPageState extends ConsumerState<MapsPage> {
   }
 
   Future<void> _selectPlace(Place place) async {
+    if (!mounted) return;
+
     _searchController.clear();
     ref.read(mapVMProvider.notifier).setPlaceQuery('');
     ref.read(mapVMProvider.notifier).selectPlace(place);
@@ -269,6 +280,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     );
 
     await _addMarker(place.latitude, place.longitude);
+    if (!mounted) return;
   }
 
   Future<void> _addMarker(double latitude, double longitude) async {
@@ -291,6 +303,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
 
   Future<void> _recenterCamera() async {
     final position = await gl.Geolocator.getCurrentPosition();
+    if (!mounted) return;
 
     ref.read(mapVMProvider.notifier).setFollowUser(true);
     ref.read(mapVMProvider.notifier).setIgnoreCameraMove(true);
@@ -305,10 +318,12 @@ class _MapsPageState extends ConsumerState<MapsPage> {
       null,
     );
 
+    if (!mounted) return;
     ref.read(mapVMProvider.notifier).setIgnoreCameraMove(false);
   }
 
   void _onMapMoved(MapContentGestureContext gesture) {
+    if (!mounted) return;
     if (ref.read(mapVMProvider).ignoreCameraMove) return;
 
     ref.read(mapVMProvider.notifier).setFollowUser(false);

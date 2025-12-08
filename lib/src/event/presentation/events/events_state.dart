@@ -1,0 +1,38 @@
+import 'package:revit_mobile/src/event/domain/event.dart';
+import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
+
+class EventsState {
+  const EventsState({
+    this.events = const [],
+    this.filters = const EventFilters(),
+    this.isLoading = false,
+    this.isLoadingMore = false,
+    this.totalPages = 1,
+    this.errorMessage,
+  });
+
+  final List<Event> events;
+  final int totalPages;
+  final EventFilters filters;
+  final bool isLoading;
+  final bool isLoadingMore;
+  final String? errorMessage;
+
+  EventsState copyWith({
+    List<Event>? events,
+    EventFilters? filters,
+    bool? isLoading,
+    int? totalPages,
+    bool? isLoadingMore,
+    String? errorMessage,
+  }) {
+    return EventsState(
+      events: events ?? this.events,
+      filters: filters ?? this.filters,
+      isLoading: isLoading ?? this.isLoading,
+      totalPages: totalPages ?? this.totalPages,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      errorMessage: errorMessage ?? this.errorMessage,
+    );
+  }
+}

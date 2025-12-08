@@ -18,6 +18,8 @@ import 'package:revit_mobile/src/group/presentation/members/members_page.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_page.dart';
 import 'package:revit_mobile/src/shared/widgets/base_layout.dart';
 import 'package:revit_mobile/src/explore/explore_page_layout.dart';
+import 'package:revit_mobile/src/event/presentation/events/events_page.dart';
+import 'package:revit_mobile/src/event/presentation/create_event/create_event_form_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -79,12 +81,22 @@ class AppRouter {
                 path: '/groups',
                 builder: (context, state) => GroupsPage(),
               ),
+              GoRoute(
+                name: Routes.events,
+                path: '/events',
+                builder: (context, state) => EventsPage(),
+              ),
             ],
           ),
           GoRoute(
             name: Routes.createGroup,
             path: '/group/create',
             builder: (context, state) => CreateGroupFormPage(),
+          ),
+          GoRoute(
+            name: Routes.createEvent,
+            path: '/event/create',
+            builder: (context, state) => CreateEventFormPage(),
           ),
           GoRoute(
             name: Routes.groupDetails,

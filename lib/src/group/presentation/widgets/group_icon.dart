@@ -23,7 +23,7 @@ class GroupIcon extends StatelessWidget {
             ? NetworkImage(imageUrl!)
             : null,
         child: (imageUrl == null || imageUrl!.isEmpty)
-            ? const Icon(Icons.group, size: 28)
+            ? Icon(Icons.group, size: size - (size * 0.35))
             : null,
       ),
     );

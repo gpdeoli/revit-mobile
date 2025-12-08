@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/src/explore/widgets/app_bar.dart';
 import 'package:revit_mobile/src/explore/widgets/tabs.dart';
 import 'package:revit_mobile/src/group/presentation/groups/widgets/group_filters_bottom_sheet.dart';
@@ -23,6 +24,10 @@ class ExplorePageLayout extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final currentRoute = GoRouterState.of(context).uri.path;
+    final isGroupsPage = currentRoute == '/groups';
+    final isEventsPage = currentRoute == '/events';
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
@@ -34,9 +39,9 @@ class ExplorePageLayout extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                GroupTab(isSelected: true),
+                GroupTab(isSelected: isGroupsPage),
                 SizedBox(width: 12.w),
-                EventTab(isSelected: false),
+                EventTab(isSelected: isEventsPage),
               ],
             ),
           ),

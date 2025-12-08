@@ -16,19 +16,19 @@ class EventTab extends ConsumerWidget {
     return Expanded(
       child: Material(
         child: ElevatedButton(
-          onPressed: isSelected ? () => context.pushNamed(Routes.groups) : null,
+          onPressed: isSelected ? null : () => context.pushNamed(Routes.events),
           style: ElevatedButtonTheme.of(context).style?.copyWith(
             backgroundColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.disabled)) {
-                return themeExtension?.exploreTabNotSelectedColor;
+                return themeExtension?.eventRelatedColor;
               }
-              return themeExtension?.eventRelatedColor;
+              return themeExtension?.exploreTabNotSelectedColor;
             }),
             foregroundColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.disabled)) {
-                return themeExtension?.onTabDisabledColor;
+                return themeExtension?.onEventRelatedColor;
               }
-              return themeExtension?.onEventRelatedColor;
+              return themeExtension?.onTabDisabledColor;
             }),
           ),
           child: Text('Eventos'),
@@ -49,19 +49,19 @@ class GroupTab extends ConsumerWidget {
 
     return Expanded(
       child: ElevatedButton(
-        onPressed: isSelected ? () => context.pushNamed(Routes.events) : null,
+        onPressed: isSelected ? null : () => context.pushNamed(Routes.groups),
         style: ElevatedButtonTheme.of(context).style?.copyWith(
           backgroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
-              return themeExtension?.exploreTabNotSelectedColor;
+              return themeExtension?.groupRelatedColor;
             }
-            return themeExtension?.groupRelatedColor;
+            return themeExtension?.exploreTabNotSelectedColor;
           }),
           foregroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
-              return themeExtension?.onTabDisabledColor;
+              return themeExtension?.onGroupRelatedColor;
             }
-            return themeExtension?.onGroupRelatedColor;
+            return themeExtension?.onTabDisabledColor;
           }),
         ),
         child: Text('Grupos'),

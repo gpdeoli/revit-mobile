@@ -7,4 +7,8 @@ class Coordinates {
   factory Coordinates.fromJson(List<dynamic> json) {
     return Coordinates(latitude: json[1], longitude: json[0]);
   }
+
+  Map<String, dynamic> toJson() {
+    return {'latitude': latitude, 'longitude': longitude};
+  }
 }

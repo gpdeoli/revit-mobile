@@ -17,6 +17,7 @@ class Routes {
   static const groupMembers = "group-members";
 
   static const events = "events";
+  static const createEvent = "event-create";
   static const notifications = "notifications";
   static const profile = "profile";
 }

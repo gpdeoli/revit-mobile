@@ -1,6 +1,7 @@
 import 'package:revit_mobile/infrastructure/network/api_client.dart';
 import 'package:revit_mobile/src/group/data/models/confirm_group_photos.dart';
 import 'package:revit_mobile/src/group/domain/inputs/members_filters.dart';
+import 'package:revit_mobile/src/group/domain/responses/get_admin_groups_response.dart';
 import 'package:revit_mobile/src/group/domain/responses/get_groups_response.dart';
 import 'package:revit_mobile/src/group/domain/group.dart';
 import 'package:revit_mobile/src/group/domain/inputs/create_group_data.dart';
@@ -77,5 +78,27 @@ class GroupService {
       '/group/$groupId/member/$memberId',
       fromJson: (_) => null,
     );
+  }
+
+  Future<GetAdminGroupsResponse> fetchAdminGroups({
+    String? name,
+    int limit = 5,
+    int page = 1,
+  }) async {
+    final queryParams = <String, dynamic>{
+      'limit': limit.toString(),
+      'page': page.toString(),
+    };
+    if (name != null && name.isNotEmpty) {
+      queryParams['name'] = name;
+    }
+
+    final response = await _apiClient.get(
+      '/group/admin',
+      fromJson: (json) => GetAdminGroupsResponse.fromJson(json),
+      queryParameters: queryParams,
+    );
+
+    return response.data;
   }
 }

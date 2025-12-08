@@ -1,0 +1,1 @@
+enum GetEventsError { serverError, unknown }
