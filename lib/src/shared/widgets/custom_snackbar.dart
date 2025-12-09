@@ -56,6 +56,6 @@ class CustomSnackbar {
       return colorScheme.onError;
     }
 
-    return colorScheme.primary;
+    return colorScheme.onPrimary;
   }
 }

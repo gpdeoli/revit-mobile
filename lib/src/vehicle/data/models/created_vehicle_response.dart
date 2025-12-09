@@ -23,6 +23,10 @@ class CreatedVehicleResponse {
     if (objectKey == null || vehicleId == null) {
       return null;
     }
-    return ConfirmVehiclePhoto(objectKey: objectKey!, vehicleId: vehicleId!);
+    return ConfirmVehiclePhoto(
+      objectKey: objectKey!,
+      vehicleId: vehicleId!,
+      photoType: 'main',
+    );
   }
 }

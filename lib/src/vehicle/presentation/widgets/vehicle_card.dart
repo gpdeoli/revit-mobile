@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:revit_mobile/app/router/routes.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/vehicle/domain/vehicle.dart';
 
@@ -16,9 +18,15 @@ class VehicleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      decoration: BoxDecoration(
+    return InkWell(
+      onTap: () => context.pushNamed(
+        Routes.vehicleDetails,
+        pathParameters: {'vehicleId': vehicle.id.toString()},
+      ),
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        margin: EdgeInsets.only(bottom: 16.h),
+        decoration: BoxDecoration(
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
@@ -130,6 +138,7 @@ class VehicleCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

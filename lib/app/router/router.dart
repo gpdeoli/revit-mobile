@@ -27,6 +27,7 @@ import 'package:revit_mobile/src/notification/presentation/notifications_page.da
 import 'package:revit_mobile/src/profile/presentation/profile_page.dart';
 import 'package:revit_mobile/src/profile/presentation/search_users_page.dart';
 import 'package:revit_mobile/src/vehicle/presentation/create_vehicle/create_vehicle_form_page.dart';
+import 'package:revit_mobile/src/vehicle/presentation/vehicle_details/vehicle_details_page.dart';
 import 'package:revit_mobile/src/vehicle/presentation/vehicles_page.dart';
 
 class AppRouter {
@@ -165,6 +166,14 @@ class AppRouter {
             name: Routes.createVehicle,
             path: '/vehicle/create',
             builder: (context, state) => const CreateVehicleFormPage(),
+          ),
+          GoRoute(
+            name: Routes.vehicleDetails,
+            path: '/vehicle/:vehicleId',
+            builder: (context, state) {
+              final vehicleId = int.parse(state.pathParameters['vehicleId'] ?? '0');
+              return VehicleDetailsPage(vehicleId: vehicleId);
+            },
           ),
           GoRoute(
             name: Routes.searchUsers,

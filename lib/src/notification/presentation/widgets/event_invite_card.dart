@@ -26,14 +26,15 @@ class EventInviteCard extends StatelessWidget {
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: themeExtension?.eventRelatedColor?.withOpacity(0.3) ??
-              colorScheme.onSurface.withOpacity(0.1),
+          color:
+              themeExtension?.eventRelatedColor?.withAlpha(77) ??
+              colorScheme.onSurface.withAlpha(26),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
             color: (themeExtension?.eventRelatedColor ?? Colors.yellow)
-                .withOpacity(0.1),
+                .withAlpha(26),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -50,7 +51,7 @@ class EventInviteCard extends StatelessWidget {
             child: Container(
               height: 120.h,
               width: double.infinity,
-              color: themeExtension?.eventRelatedColor?.withOpacity(0.1),
+              color: themeExtension?.eventRelatedColor?.withAlpha(26),
               child: invite.eventPhoto != null
                   ? Image.network(
                       invite.eventPhoto!,
@@ -95,7 +96,7 @@ class EventInviteCard extends StatelessWidget {
                     Icon(
                       Icons.person_outline,
                       size: 16.sp,
-                      color: colorScheme.onSurface.withOpacity(0.6),
+                      color: colorScheme.onSurface.withAlpha(153),
                     ),
                     SizedBox(width: 4.w),
                     Text(
@@ -103,7 +104,7 @@ class EventInviteCard extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w400,
-                        color: colorScheme.onSurface.withOpacity(0.7),
+                        color: colorScheme.onSurface.withAlpha(179),
                       ),
                     ),
                   ],
@@ -139,7 +140,7 @@ class EventInviteCard extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           padding: EdgeInsets.symmetric(vertical: 12.h),
                           side: BorderSide(
-                            color: colorScheme.onSurface.withOpacity(0.3),
+                            color: colorScheme.onSurface.withAlpha(77),
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),
@@ -173,10 +174,10 @@ class EventInviteCard extends StatelessWidget {
       child: Icon(
         Icons.event,
         size: 48.sp,
-        color: themeExtension?.eventRelatedColor?.withOpacity(0.5) ??
-            Colors.yellow.withOpacity(0.5),
+        color:
+            themeExtension?.eventRelatedColor?.withAlpha(128) ??
+            Colors.yellow.withAlpha(128),
       ),
     );
   }
 }
-
