@@ -1,0 +1,2 @@
+enum FriendshipError { serverError, unknown }
+

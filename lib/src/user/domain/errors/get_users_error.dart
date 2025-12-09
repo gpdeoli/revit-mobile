@@ -1,0 +1,2 @@
+enum GetUsersError { serverError, unknown }
+

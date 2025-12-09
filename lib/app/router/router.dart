@@ -25,7 +25,8 @@ import 'package:revit_mobile/src/event/presentation/event_subscribers/event_subs
 import 'package:revit_mobile/src/event/domain/event.dart';
 import 'package:revit_mobile/src/notification/presentation/notifications_page.dart';
 import 'package:revit_mobile/src/profile/presentation/profile_page.dart';
-import 'package:revit_mobile/src/profile/presentation/search_users_page.dart';
+import 'package:revit_mobile/src/user/presentation/search_users/search_users_page.dart';
+import 'package:revit_mobile/src/user/presentation/user_details/user_details_page.dart';
 import 'package:revit_mobile/src/vehicle/presentation/create_vehicle/create_vehicle_form_page.dart';
 import 'package:revit_mobile/src/vehicle/presentation/vehicle_details/vehicle_details_page.dart';
 import 'package:revit_mobile/src/vehicle/presentation/vehicles_page.dart';
@@ -171,7 +172,9 @@ class AppRouter {
             name: Routes.vehicleDetails,
             path: '/vehicle/:vehicleId',
             builder: (context, state) {
-              final vehicleId = int.parse(state.pathParameters['vehicleId'] ?? '0');
+              final vehicleId = int.parse(
+                state.pathParameters['vehicleId'] ?? '0',
+              );
               return VehicleDetailsPage(vehicleId: vehicleId);
             },
           ),
@@ -179,6 +182,14 @@ class AppRouter {
             name: Routes.searchUsers,
             path: '/search-users',
             builder: (context, state) => const SearchUsersPage(),
+          ),
+          GoRoute(
+            name: Routes.userDetails,
+            path: '/user/:userId',
+            builder: (context, state) {
+              final userId = int.parse(state.pathParameters['userId'] ?? '0');
+              return UserDetailsPage(userId: userId);
+            },
           ),
         ],
       ),
