@@ -101,4 +101,12 @@ class GroupService {
 
     return response.data;
   }
+
+  Future<void> inviteUserToGroup(int groupId, int inviteId) async {
+    await _apiClient.post(
+      '/group/$groupId/invite/$inviteId',
+      body: null,
+      fromJson: (_) => null,
+    );
+  }
 }

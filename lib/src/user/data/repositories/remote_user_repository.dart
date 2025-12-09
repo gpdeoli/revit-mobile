@@ -1,8 +1,11 @@
 import 'package:revit_mobile/infrastructure/network/request_exception.dart';
+import 'package:revit_mobile/src/event/data/datasources/event_service.dart';
+import 'package:revit_mobile/src/group/data/datasources/group_service.dart';
 import 'package:revit_mobile/src/user/data/datasources/user_service.dart';
 import 'package:revit_mobile/src/user/domain/errors/friendship_error.dart';
 import 'package:revit_mobile/src/user/domain/errors/get_user_details_error.dart';
 import 'package:revit_mobile/src/user/domain/errors/get_users_error.dart';
+import 'package:revit_mobile/src/user/domain/errors/invite_user_error.dart';
 import 'package:revit_mobile/src/user/domain/inputs/user_filters.dart';
 import 'package:revit_mobile/src/user/domain/repositories/user_repository.dart';
 import 'package:revit_mobile/src/user/domain/responses/get_users_response.dart';
@@ -10,9 +13,15 @@ import 'package:revit_mobile/src/user/domain/user_details.dart';
 import 'package:revit_mobile/src/utils/result.dart';
 
 class RemoteUserRepository extends IUserRepository {
-  RemoteUserRepository(this._userService);
+  RemoteUserRepository(
+    this._userService,
+    this._groupService,
+    this._eventService,
+  );
 
   final UserService _userService;
+  final GroupService _groupService;
+  final EventService _eventService;
 
   @override
   Future<Result<GetUsersResponse, GetUsersError>> searchUsers(
@@ -68,6 +77,36 @@ class RemoteUserRepository extends IUserRepository {
       return Result.failure(FriendshipError.serverError);
     } catch (_) {
       return Result.failure(FriendshipError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, InviteUserError>> inviteUserToGroup(
+    int groupId,
+    int inviteId,
+  ) async {
+    try {
+      await _groupService.inviteUserToGroup(groupId, inviteId);
+      return Result.success(null);
+    } on RequestException catch (_) {
+      return Result.failure(InviteUserError.serverError);
+    } catch (_) {
+      return Result.failure(InviteUserError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<void, InviteUserError>> inviteUserToEvent(
+    int eventId,
+    int inviteId,
+  ) async {
+    try {
+      await _eventService.inviteUserToEvent(eventId, inviteId);
+      return Result.success(null);
+    } on RequestException catch (_) {
+      return Result.failure(InviteUserError.serverError);
+    } catch (_) {
+      return Result.failure(InviteUserError.unknown);
     }
   }
 }

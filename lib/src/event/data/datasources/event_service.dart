@@ -3,6 +3,7 @@ import 'package:revit_mobile/src/event/data/models/confirm_event_photo.dart';
 import 'package:revit_mobile/src/event/data/models/created_event_response.dart';
 import 'package:revit_mobile/src/event/domain/inputs/create_event_data.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
+import 'package:revit_mobile/src/event/domain/responses/get_admin_events_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_event_subscribers_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_events_response.dart';
 
@@ -76,5 +77,35 @@ class EventService {
 
   Future<void> cancelEvent(int eventId) async {
     await _apiClient.delete('/event/$eventId', fromJson: (_) => null);
+  }
+
+  Future<GetAdminEventsResponse> fetchAdminEvents({
+    String? name,
+    int limit = 10,
+    int page = 1,
+  }) async {
+    final queryParams = <String, dynamic>{
+      'limit': limit.toString(),
+      'page': page.toString(),
+    };
+    if (name != null && name.isNotEmpty) {
+      queryParams['name'] = name;
+    }
+
+    final response = await _apiClient.get(
+      '/event/admin',
+      fromJson: (json) => GetAdminEventsResponse.fromJson(json),
+      queryParameters: queryParams,
+    );
+
+    return response.data;
+  }
+
+  Future<void> inviteUserToEvent(int eventId, int inviteId) async {
+    await _apiClient.post(
+      '/event/$eventId/invite/$inviteId',
+      body: null,
+      fromJson: (_) => null,
+    );
   }
 }

@@ -8,6 +8,7 @@ import 'package:revit_mobile/src/event/domain/errors/unsubscribe_event_error.dar
 import 'package:revit_mobile/src/event/domain/inputs/create_event_data.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_subscribers_filters.dart';
+import 'package:revit_mobile/src/event/domain/responses/get_admin_events_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_event_subscribers_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_events_response.dart';
 import 'package:revit_mobile/src/utils/result.dart';
@@ -33,4 +34,10 @@ abstract class EventRepository {
   );
 
   Future<Result<void, CancelEventError>> cancelEvent(int eventId);
+
+  Future<Result<GetAdminEventsResponse, GetEventsError>> fetchAdminEvents({
+    String? name,
+    int limit = 10,
+    int page = 1,
+  });
 }

@@ -1,0 +1,3 @@
+enum InviteUserError { serverError, unknown }
+
+

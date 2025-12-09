@@ -13,6 +13,7 @@ import 'package:revit_mobile/src/event/domain/inputs/create_event_data.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_filters.dart';
 import 'package:revit_mobile/src/event/domain/inputs/event_subscribers_filters.dart';
 import 'package:revit_mobile/src/event/domain/repositories/event_repository.dart';
+import 'package:revit_mobile/src/event/domain/responses/get_admin_events_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_event_subscribers_response.dart';
 import 'package:revit_mobile/src/event/domain/responses/get_events_response.dart';
 import 'package:revit_mobile/src/shared/datasource/s3_service.dart';
@@ -184,6 +185,26 @@ class RemoteEventRepository implements EventRepository {
       return Result.failure(CancelEventError.serverError);
     } catch (_) {
       return Result.failure(CancelEventError.unknown);
+    }
+  }
+
+  @override
+  Future<Result<GetAdminEventsResponse, GetEventsError>> fetchAdminEvents({
+    String? name,
+    int limit = 10,
+    int page = 1,
+  }) async {
+    try {
+      final response = await _eventService.fetchAdminEvents(
+        name: name,
+        limit: limit,
+        page: page,
+      );
+      return Result.success(response);
+    } on RequestException catch (_) {
+      return Result.failure(GetEventsError.serverError);
+    } catch (_) {
+      return Result.failure(GetEventsError.unknown);
     }
   }
 }
