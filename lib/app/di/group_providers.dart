@@ -24,9 +24,10 @@ final groupRepositoryProvider = Provider<IGroupRepository>(
   ),
 );
 
-final groupsVMProvider = NotifierProvider<GroupsViewModel, GroupsState>(
-  GroupsViewModel.new,
-);
+final groupsVMProvider =
+    NotifierProvider.autoDispose<GroupsViewModel, GroupsState>(
+      GroupsViewModel.new,
+    );
 
 final createGroupVMProvider =
     NotifierProvider.autoDispose<CreateGroupViewModel, CreateGroupState>(

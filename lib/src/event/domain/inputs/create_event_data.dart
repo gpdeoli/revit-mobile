@@ -29,7 +29,9 @@ class CreateEventData {
   });
 
   Map<String, dynamic> toJson() {
-    final dateStr = '${DateFormat("yyyy-MM-dd'T'HH:mm:ss").format(date)}-03:00';
+    final dateInBrazilianTime = date.subtract(const Duration(hours: 3));
+    final dateStr =
+        '${DateFormat("yyyy-MM-dd'T'HH:mm:ss").format(dateInBrazilianTime)}-03:00';
 
     final Map<String, dynamic> attributes = {
       'name': name,

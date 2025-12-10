@@ -48,11 +48,10 @@ class EventActionButtons extends ConsumerWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  ref
+                onPressed: () async {
+                  await ref
                       .read(eventsVMProvider.notifier)
                       .subscribeToEvent(event.id);
-                  ref.read(eventsVMProvider.notifier).loadEvents();
                 },
                 icon: Icon(Icons.check_circle_outline),
                 label: Text('Eu vou'),
@@ -70,7 +69,6 @@ class EventActionButtons extends ConsumerWidget {
                   await ref
                       .read(eventsVMProvider.notifier)
                       .unsubscribeFromEvent(event.id);
-                  await ref.read(eventsVMProvider.notifier).loadEvents();
                 },
                 icon: Icon(Icons.person_remove_outlined),
                 label: Text('Desinscrever'),

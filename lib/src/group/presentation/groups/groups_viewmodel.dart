@@ -1,4 +1,3 @@
-// build the viewmodel of groups page
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revit_mobile/app/di/group_providers.dart';
 import 'package:revit_mobile/app/di/providers.dart';

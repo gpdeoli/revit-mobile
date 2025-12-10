@@ -175,6 +175,8 @@ class _EventCardState extends State<EventCard> {
   }
 
   String _formatDate(DateTime date) {
+    final brazilianDate = date.subtract(const Duration(hours: 3));
+
     final months = [
       'jan',
       'fev',
@@ -189,8 +191,8 @@ class _EventCardState extends State<EventCard> {
       'nov',
       'dez',
     ];
-    final hour = date.hour.toString().padLeft(2, '0');
-    final minute = date.minute.toString().padLeft(2, '0');
-    return '${date.day} ${months[date.month - 1]}, ${hour}h$minute';
+    final hour = brazilianDate.hour.toString().padLeft(2, '0');
+    final minute = brazilianDate.minute.toString().padLeft(2, '0');
+    return '${brazilianDate.day} ${months[brazilianDate.month - 1]}, ${hour}h$minute';
   }
 }

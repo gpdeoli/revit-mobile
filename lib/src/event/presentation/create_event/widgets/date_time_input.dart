@@ -38,7 +38,9 @@ class DateTimeInput extends StatelessWidget {
 
   Future<void> _selectDateTime(BuildContext context) async {
     final now = DateTime.now();
-    final initialDate = date ?? now;
+    final initialDate = date != null
+        ? date!.subtract(const Duration(hours: 3))
+        : now;
 
     final datePicked = await showDatePicker(
       context: context,
@@ -56,18 +58,19 @@ class DateTimeInput extends StatelessWidget {
 
     if (timePicked == null) return;
 
-    final selectedDateTime = DateTime(
+    final selectedDateTime = DateTime.utc(
       datePicked.year,
       datePicked.month,
       datePicked.day,
       timePicked.hour,
       timePicked.minute,
-    );
+    ).add(const Duration(hours: 3));
 
     onDateSelected(selectedDateTime);
   }
 
   String _formatDateTime(DateTime date) {
-    return DateFormat('dd/MM/yyyy HH:mm').format(date);
+    final displayDate = date.subtract(const Duration(hours: 3));
+    return DateFormat('dd/MM/yyyy HH:mm').format(displayDate);
   }
 }

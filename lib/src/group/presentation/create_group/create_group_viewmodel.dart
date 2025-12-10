@@ -9,6 +9,7 @@ import 'package:revit_mobile/src/city/domain/input/get_cities_filters.dart';
 import 'package:revit_mobile/src/group/domain/errors/create_group_error.dart';
 import 'package:revit_mobile/src/group/domain/group.dart';
 import 'package:revit_mobile/src/group/domain/inputs/create_group_data.dart';
+import 'package:revit_mobile/src/group/domain/inputs/group_filters.dart';
 import 'package:revit_mobile/src/group/presentation/create_group/create_group_state.dart';
 import 'package:revit_mobile/src/shared/domain/image_mimetypes.dart';
 
@@ -118,7 +119,10 @@ class CreateGroupViewModel extends Notifier<CreateGroupState> {
     state = state.copyWith(isLoading: false);
 
     result.when(
-      success: (_) => context.pop(),
+      success: (_) {
+        context.pop();
+        ref.read(groupsVMProvider.notifier).loadGroups(GroupFilters());
+      },
       failure: (error) => _mapErrorToMessage(error),
     );
   }

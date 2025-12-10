@@ -159,7 +159,6 @@ class CreateEventViewModel extends Notifier<CreateEventState> {
 
     result.when(
       success: (cities) {
-        // Verificar se o cityId atual ainda existe na nova lista
         final currentCityId = state.cityId;
         final cityExists =
             currentCityId != null &&
@@ -167,7 +166,6 @@ class CreateEventViewModel extends Notifier<CreateEventState> {
 
         state = state.copyWith(
           nearbyCities: cities,
-          // Limpar seleção se a cidade não existir mais na lista
           selectedCity: cityExists ? state.selectedCity : null,
           cityId: cityExists ? currentCityId : null,
         );

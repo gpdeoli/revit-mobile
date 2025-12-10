@@ -46,8 +46,10 @@ class DioApiClient extends ApiClient {
       );
       return response.toResponse(fromJson);
     } on dio.DioException catch (err) {
+      print("error on POST operation DIO EXCEPTION: ${err.response?.data}");
       throw err.toRequestException(fromErrorJson);
     } catch (err) {
+      print("error on POST operation: $err");
       throw Exception("error on POST operation");
     }
   }
