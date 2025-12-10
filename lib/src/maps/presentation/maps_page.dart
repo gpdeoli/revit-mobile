@@ -4,12 +4,14 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' as s;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart' as gl;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:revit_mobile/app/di/maps_provider.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/maps/domain/place.dart';
 import 'package:revit_mobile/src/maps/domain/user_location.dart';
+import 'package:revit_mobile/src/maps/presentation/route_invite/widgets/route_invite_dialog.dart';
 import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
@@ -115,10 +117,28 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         Positioned(
           bottom: 40,
           right: 20,
-          child: FloatingActionButton(
-            backgroundColor: colorScheme.surface,
-            onPressed: _recenterCamera,
-            child: Icon(Icons.my_location, color: colorScheme.onSurface),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (state.selectedPlace != null)
+                Padding(
+                  padding: EdgeInsets.only(bottom: 16.h),
+                  child: FloatingActionButton.extended(
+                    heroTag: 'create_route_fab',
+                    backgroundColor: AppColors.orange500,
+                    foregroundColor: Colors.white,
+                    onPressed: () => _showRouteInviteDialog(context),
+                    icon: const Icon(Icons.route),
+                    label: const Text('Criar Rota'),
+                  ),
+                ),
+              FloatingActionButton(
+                heroTag: 'recenter_camera_fab',
+                backgroundColor: colorScheme.surface,
+                onPressed: _recenterCamera,
+                child: Icon(Icons.my_location, color: colorScheme.onSurface),
+              ),
+            ],
           ),
         ),
       ],
@@ -163,12 +183,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         'Location permissions are permanently denied, we cannot request permissions.',
       );
     }
-
-    if (!mounted) return;
-
     final initialPosition = await gl.Geolocator.getCurrentPosition();
-    if (!mounted) return;
-
     ref
         .read(mapVMProvider.notifier)
         .sendUserLocationIfNeeded(
@@ -189,16 +204,10 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         gl.Geolocator.getPositionStream(
           locationSettings: locationSettings,
         ).listen((gl.Position position) {
-          if (!mounted) return;
-
           ref
               .read(mapVMProvider.notifier)
               .sendUserLocationIfNeeded(position.latitude, position.longitude);
-
-          if (!mounted) return;
-
           if (!ref.read(mapVMProvider).followUser) return;
-
           ref.read(mapVMProvider.notifier).setIgnoreCameraMove(true);
           map?.flyTo(
             CameraOptions(
@@ -210,8 +219,6 @@ class _MapsPageState extends ConsumerState<MapsPage> {
             null,
           );
         });
-
-    if (!mounted) return;
     ref.read(mapVMProvider.notifier).setIgnoreCameraMove(false);
   }
 
@@ -219,8 +226,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     if (map == null) return;
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    map!.loadStyleURI(isDark ? MapboxStyles.DARK : MapboxStyles.LIGHT);
+    map?.loadStyleURI(isDark ? MapboxStyles.DARK : MapboxStyles.LIGHT);
   }
 
   void _listenToSearchPlacesError() {
@@ -266,8 +272,6 @@ class _MapsPageState extends ConsumerState<MapsPage> {
   }
 
   Future<void> _selectPlace(Place place) async {
-    if (!mounted) return;
-
     _searchController.clear();
     ref.read(mapVMProvider.notifier).setPlaceQuery('');
     ref.read(mapVMProvider.notifier).selectPlace(place);
@@ -367,6 +371,78 @@ class _MapsPageState extends ConsumerState<MapsPage> {
       }
     } catch (e) {
       print('Erro ao atualizar marcadores de usuários: $e');
+    }
+  }
+
+  Future<void> _showRouteInviteDialog(BuildContext context) async {
+    final selectedPlace = ref.read(mapVMProvider).selectedPlace;
+    if (selectedPlace == null) return;
+
+    try {
+      final currentPosition = await gl.Geolocator.getCurrentPosition();
+      if (!mounted) return;
+
+      await showDialog(
+        context: context,
+        builder: (dialogContext) => RouteInviteDialog(
+          latitude: currentPosition.latitude,
+          longitude: currentPosition.longitude,
+          onConfirm: (selectedUserIds) async {
+            await _createRouteWithInvites(selectedPlace, selectedUserIds);
+          },
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      CustomSnackbar.show(
+        context,
+        'Erro ao obter localização. Tente novamente.',
+        isError: true,
+      );
+    }
+  }
+
+  Future<void> _createRouteWithInvites(
+    Place destination,
+    Set<int> invitedUserIds,
+  ) async {
+    if (!mounted) return;
+
+    try {
+      final currentPosition = await gl.Geolocator.getCurrentPosition();
+      if (!mounted) return;
+
+      final origin = Place(
+        id: 'current_location',
+        name: 'Localização Atual',
+        fullAddress: 'Sua localização atual',
+        latitude: currentPosition.latitude,
+        longitude: currentPosition.longitude,
+      );
+
+      await ref.read(mapVMProvider.notifier).drawRoute(origin, destination);
+
+      if (!mounted) return;
+      if (invitedUserIds.isNotEmpty) {
+        CustomSnackbar.show(
+          context,
+          'Rota criada e ${invitedUserIds.length} usuário(s) convidado(s)!',
+          isError: false,
+        );
+      } else {
+        CustomSnackbar.show(
+          context,
+          'Rota criada com sucesso!',
+          isError: false,
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      CustomSnackbar.show(
+        context,
+        'Erro ao criar rota. Tente novamente.',
+        isError: true,
+      );
     }
   }
 }

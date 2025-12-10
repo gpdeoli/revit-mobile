@@ -29,7 +29,7 @@ class CitySelect extends StatelessWidget {
       initialValue: validCityId,
       isExpanded: true,
       decoration: InputDecoration(
-        labelText: "Cidade",
+        labelText: "Confirme a cidade",
         hintText: "Selecione a cidade",
         border: OutlineInputBorder(),
       ),

@@ -39,7 +39,7 @@ class MapsViewModel extends Notifier<MapState> {
         state = state.copyWith(errorWebSocketConnection: null);
       }
     } catch (e) {
-      print(e);
+      print("error on initializeWebSocket: $e");
       state = state.copyWith(
         errorWebSocketConnection: 'Falha na conexão com o servidor',
       );
@@ -65,7 +65,7 @@ class MapsViewModel extends Notifier<MapState> {
   void _startCleanupTimer() {
     _cleanupTimer?.cancel();
     _cleanupTimer = Timer.periodic(
-      const Duration(seconds: 30),
+      const Duration(seconds: 60),
       (_) => _removeStaleUsers(),
     );
   }
@@ -91,33 +91,17 @@ class MapsViewModel extends Notifier<MapState> {
     }
   }
 
-  Future<void> sendUserLocationIfNeeded(double lat, double lng) async {
-    await _sendUserLocation(lat, lng);
+  void sendUserLocationIfNeeded(double lat, double lng) {
+    _sendUserLocation(lat, lng);
   }
 
-  Future<void> _sendUserLocation(double lat, double lng) async {
+  void _sendUserLocation(double lat, double lng) {
     if (!_webSocketRepository.isConnected) {
-      try {
-        await _webSocketRepository.connect();
-        _listenToUserMoved();
-        if (state.errorWebSocketConnection != null) {
-          state = state.copyWith(errorWebSocketConnection: null);
-        }
-      } catch (e) {
-        state = state.copyWith(
-          errorWebSocketConnection: 'Falha na conexão com o servidor',
-        );
-        return;
-      }
-    }
-
-    try {
-      await _webSocketRepository.sendUserLocation(lat, lng);
-    } catch (e) {
       state = state.copyWith(
-        errorWebSocketConnection: 'Falha na conexão com o servidor',
+        errorWebSocketConnection: 'Conexão não estabelecida com o servidor',
       );
     }
+    _webSocketRepository.sendUserLocation(lat, lng);
   }
 
   Future<void> searchPlaces(String query) async {

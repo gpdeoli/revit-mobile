@@ -59,75 +59,75 @@ class _VehiclesPageState extends ConsumerState<VehiclesPage> {
       );
     }
 
-    if (state.vehicles.isEmpty) {
-      return const _EmptyVehicles();
-    }
-
     return Stack(
       children: [
-        CustomScrollView(
-          controller: _scrollController,
-          slivers: [
-            SliverAppBar(
-              floating: true,
-              pinned: true,
-              elevation: 0,
-              backgroundColor: colorScheme.surface,
-              title: Text(
-                'Meus Veículos',
-                style: GoogleFonts.inter(
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.bold,
+        if (state.vehicles.isEmpty)
+          const _EmptyVehicles()
+        else
+          CustomScrollView(
+            controller: _scrollController,
+            slivers: [
+              SliverAppBar(
+                floating: true,
+                pinned: true,
+                elevation: 0,
+                backgroundColor: colorScheme.surface,
+                title: Text(
+                  'Meus Veículos',
+                  style: GoogleFonts.inter(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+                centerTitle: true,
               ),
-              centerTitle: true,
-            ),
-            SliverPadding(
-              padding: EdgeInsets.all(16.w),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  if (index >= state.vehicles.length) {
-                    if (state.isLoadingMore) {
-                      return Padding(
-                        padding: EdgeInsets.all(20.r),
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: colorScheme.primary,
-                          ),
-                        ),
-                      );
-                    }
-
-                    if (state.currentPage >= state.totalPages) {
-                      return Padding(
-                        padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
-                        child: Center(
-                          child: Text(
-                            'Não há mais veículos para exibir',
-                            style: TextStyle(
-                              color: colorScheme.onSurface.withAlpha(128),
+              SliverPadding(
+                padding: EdgeInsets.all(16.w),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    if (index >= state.vehicles.length) {
+                      if (state.isLoadingMore) {
+                        return Padding(
+                          padding: EdgeInsets.all(20.r),
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: colorScheme.primary,
                             ),
                           ),
-                        ),
-                      );
+                        );
+                      }
+
+                      if (state.currentPage >= state.totalPages) {
+                        return Padding(
+                          padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
+                          child: Center(
+                            child: Text(
+                              'Não há mais veículos para exibir',
+                              style: TextStyle(
+                                color: colorScheme.onSurface.withAlpha(128),
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+
+                      return const SizedBox.shrink();
                     }
 
-                    return const SizedBox.shrink();
-                  }
-
-                  final vehicle = state.vehicles[index];
-                  return VehicleCard(vehicle: vehicle);
-                }, childCount: state.vehicles.length + 1),
+                    final vehicle = state.vehicles[index];
+                    return VehicleCard(vehicle: vehicle);
+                  }, childCount: state.vehicles.length + 1),
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
         Positioned(
           bottom: 10.h,
           right: 5.w,
           child: Padding(
             padding: EdgeInsets.only(right: 16.w, bottom: 16.h),
             child: FloatingActionButton(
+              heroTag: 'create_vehicle_fab',
               elevation: 2,
               onPressed: () => context.pushNamed(Routes.createVehicle),
               backgroundColor: AppColors.orange500,

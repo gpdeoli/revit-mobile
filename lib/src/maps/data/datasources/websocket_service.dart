@@ -1,19 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
+import 'package:revit_mobile/src/maps/data/models/put_user_location_event.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:revit_mobile/src/maps/domain/user_location.dart';
 import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 
 class WebSocketService {
-  WebSocketService(this._secureStorage);
+  WebSocketService(this._secureStorage, this._wsHost);
 
   final SecureStorage _secureStorage;
-  WebSocketChannel? _channel;
-  final _userMovedController = StreamController<UserLocation>.broadcast();
+  final String _wsHost;
 
+  WebSocketChannel? _channel;
+
+  final _userMovedController = StreamController<UserLocation>.broadcast();
   Stream<UserLocation> get userMovedStream => _userMovedController.stream;
 
   bool get isConnected => _channel != null;
@@ -28,43 +30,31 @@ class WebSocketService {
       throw Exception('No access token available');
     }
 
-    final serverHost = const String.fromEnvironment("SERVER_HOST");
-    final uri = Uri.parse(serverHost);
+    final uri = Uri.parse(_wsHost);
+    final wsScheme = uri.scheme == 'https' ? 'wss' : 'ws';
+    final wsPath = uri.path.endsWith('/ws') ? uri.path : '${uri.path}/ws';
 
-    try {
-      final wsScheme = uri.scheme == 'https' ? 'wss' : 'ws';
-      final wsPath = uri.path.endsWith('/ws') ? uri.path : '${uri.path}/ws';
+    final wsUri = Uri(
+      scheme: wsScheme,
+      host: uri.host,
+      port: uri.port,
+      path: wsPath,
+    );
 
-      final wsUri = Uri(
-        scheme: wsScheme,
-        host: uri.host,
-        port: uri.port,
-        path: wsPath,
-      );
+    final headers = {'Authorization': 'Bearer $accessToken'};
+    _channel = IOWebSocketChannel.connect(wsUri, headers: headers);
 
-      final client = HttpClient();
-
-      _channel = IOWebSocketChannel.connect(
-        wsUri,
-        customClient: client,
-        protocols: [],
-        headers: {'Authorization': 'Bearer $accessToken'},
-      );
-
-      _channel!.stream.listen(
-        (message) {
-          _handleMessage(message);
-        },
-        onError: (error) {
-          _userMovedController.addError(error);
-        },
-        onDone: () {
-          _channel = null;
-        },
-      );
-    } catch (e) {
-      _channel = null;
-    }
+    _channel?.stream.listen(
+      (message) {
+        _handleMessage(message);
+      },
+      onError: (error) {
+        _userMovedController.addError(error);
+      },
+      onDone: () {
+        _channel = null;
+      },
+    );
   }
 
   void _handleMessage(dynamic message) {
@@ -73,12 +63,21 @@ class WebSocketService {
       final event = data['event'] as String?;
       final payload = data['payload'] as Map<String, dynamic>?;
 
-      if (event == 'user-moved' && payload != null) {
+      _handleEvent(event, payload);
+    } catch (e) {
+      print("error on handleMessage: $e");
+    }
+  }
+
+  void _handleEvent(String? event, Map<String, dynamic>? payload) {
+    switch (event) {
+      case 'user-moved':
+        if (payload == null) return;
         final userLocation = UserLocation.fromJson(payload);
         _userMovedController.add(userLocation);
-      }
-    } catch (e) {
-      // Ignore invalid messages
+        break;
+      default:
+        break;
     }
   }
 
@@ -87,16 +86,16 @@ class WebSocketService {
       throw Exception('WebSocket not connected');
     }
 
-    final message = jsonEncode({
-      'event': 'put-user-location',
-      'payload': {'lat': lat, 'long': lng},
-    });
+    final message = jsonEncode(
+      PutUserLocationEvent.toJsonPayload(lat: lat, long: lng),
+    );
 
-    _channel!.sink.add(message);
+    _channel?.sink.add(message);
   }
 
   Future<void> disconnect() async {
     await _channel?.sink.close();
     _channel = null;
+    _userMovedController.close();
   }
 }

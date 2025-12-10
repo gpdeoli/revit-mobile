@@ -22,8 +22,10 @@ class DioApiClient extends ApiClient {
       final response = await _dio.get(path, queryParameters: queryParameters);
       return response.toResponse(fromJson);
     } on dio.DioException catch (err) {
+      print("error on GET operation DIO EXCEPTION: ${err.response?.data}");
       throw err.toRequestException<E>(fromErrorJson);
     } catch (err) {
+      print("error on GET operation: $err");
       throw Exception("error on GET operation");
     }
   }

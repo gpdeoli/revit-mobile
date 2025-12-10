@@ -55,59 +55,59 @@ class _GroupsPageState extends ConsumerState<GroupsPage> {
       );
     }
 
-    if (state.groups.isEmpty) {
-      return const _EmptyGroups();
-    }
-
     return Stack(
       children: [
-        ListView.separated(
-          controller: _scrollController,
-          padding: EdgeInsets.all(16.r),
-          itemCount: state.groups.length + 1,
-          separatorBuilder: (_, __) => SizedBox(height: 20.h),
-          itemBuilder: (context, index) {
-            if (index >= state.groups.length) {
-              if (state.isLoadingMore) {
-                return Padding(
-                  padding: EdgeInsets.all(20.r),
-                  child: const Center(child: CircularProgressIndicator()),
-                );
-              }
+        if (state.groups.isEmpty)
+          const _EmptyGroups()
+        else
+          ListView.separated(
+            controller: _scrollController,
+            padding: EdgeInsets.all(16.r),
+            itemCount: state.groups.length + 1,
+            separatorBuilder: (_, __) => SizedBox(height: 20.h),
+            itemBuilder: (context, index) {
+              if (index >= state.groups.length) {
+                if (state.isLoadingMore) {
+                  return Padding(
+                    padding: EdgeInsets.all(20.r),
+                    child: const Center(child: CircularProgressIndicator()),
+                  );
+                }
 
-              if (state.totalPages == state.filters.page) {
-                return Padding(
-                  padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
-                  child: const Center(
-                    child: Text(
-                      "Não há mais grupos para exibir",
-                      style: TextStyle(color: Colors.grey),
+                if (state.totalPages == state.filters.page) {
+                  return Padding(
+                    padding: EdgeInsets.only(top: 20.h, bottom: 10.h),
+                    child: const Center(
+                      child: Text(
+                        "Não há mais grupos para exibir",
+                        style: TextStyle(color: Colors.grey),
+                      ),
                     ),
-                  ),
-                );
+                  );
+                }
+
+                return const SizedBox.shrink();
               }
 
-              return const SizedBox.shrink();
-            }
-
-            final group = state.groups[index];
-            return GroupCard(
-              name: group.name,
-              bannerUrl: group.bannerUrl,
-              mainPhotoUrl: group.mainPhotoUrl,
-              isMember: group.memberType != null,
-              totalMembers: group.totalMembers,
-              onPressed: () => context.pushNamed(
-                Routes.groupDetails,
-                pathParameters: {'groupId': group.id.toString()},
-              ),
-            );
-          },
-        ),
+              final group = state.groups[index];
+              return GroupCard(
+                name: group.name,
+                bannerUrl: group.bannerUrl,
+                mainPhotoUrl: group.mainPhotoUrl,
+                isMember: group.memberType != null,
+                totalMembers: group.totalMembers,
+                onPressed: () => context.pushNamed(
+                  Routes.groupDetails,
+                  pathParameters: {'groupId': group.id.toString()},
+                ),
+              );
+            },
+          ),
         Positioned(
           bottom: 10.h,
           right: 5.w,
           child: FloatingActionButton(
+            heroTag: 'create_group_fab',
             elevation: 2,
             onPressed: () => context.pushNamed(Routes.createGroup),
             backgroundColor: themeExtension?.groupRelatedColor,

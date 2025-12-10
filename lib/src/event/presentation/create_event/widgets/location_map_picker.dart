@@ -30,7 +30,6 @@ class _LocationMapPickerState extends State<LocationMapPicker> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("Ou selecione no mapa", style: TextStyle(fontSize: 14.sp)),
         SizedBox(height: 8.h),
         Container(
           height: 200.h,
@@ -71,9 +70,6 @@ class _LocationMapPickerState extends State<LocationMapPicker> {
     );
 
     await _addMarker(widget.latitude, widget.longitude);
-
-    // Note: Mapbox click handling would need to be implemented via gesture detection
-    // For now, we'll just show the marker at the initial location
   }
 
   Future<void> _addMarker(double latitude, double longitude) async {
