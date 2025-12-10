@@ -40,11 +40,17 @@ class CreateVehicleViewModel extends Notifier<CreateVehicleState> {
   }
 
   void setMainPhoto(ImageMimetypes? mainPhoto) {
-    state = state.copyWith(mainPhoto: mainPhoto);
+    state = state.copyWith(
+      mainPhoto: mainPhoto,
+      clearMainPhoto: mainPhoto == null,
+    );
   }
 
   void setMainPhotoImage(File? file) {
-    state = state.copyWith(mainPhotoImage: file);
+    state = state.copyWith(
+      mainPhotoImage: file,
+      clearMainPhotoImage: file == null,
+    );
   }
 
   void _validateForm() {

@@ -80,6 +80,16 @@ class _CreateGroupFormState extends ConsumerState<CreateGroupFormPage> {
     }
   }
 
+  void _removeBannerImage() {
+    ref.read(createGroupVMProvider.notifier).setBannerImage(null);
+    ref.read(createGroupVMProvider.notifier).setBanner(null);
+  }
+
+  void _removeMainImage() {
+    ref.read(createGroupVMProvider.notifier).setMainImage(null);
+    ref.read(createGroupVMProvider.notifier).setMainPhoto(null);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -242,6 +252,9 @@ class _CreateGroupFormState extends ConsumerState<CreateGroupFormPage> {
                       Text("Banner do Grupo"),
                       ImageInput(
                         onTap: _pickBannerImage,
+                        onRemove: state.bannerImage != null
+                            ? _removeBannerImage
+                            : null,
                         label: "Toque para selecionar o banner",
                         image: state.bannerImage,
                       ),
@@ -249,6 +262,9 @@ class _CreateGroupFormState extends ConsumerState<CreateGroupFormPage> {
                       Text("Foto Principal do Grupo"),
                       ImageInput(
                         onTap: _pickMainImage,
+                        onRemove: state.groupImage != null
+                            ? _removeMainImage
+                            : null,
                         label: "Toque para selecionar a foto do grupo",
                         image: state.groupImage,
                       ),

@@ -69,6 +69,8 @@ class CreateEventState {
     String? errorCreatingEventMessage,
     bool? isFormValid,
     bool? isLoading,
+    bool clearPhoto = false,
+    bool clearPhotoImage = false,
   }) {
     return CreateEventState(
       name: name ?? this.name,
@@ -85,8 +87,8 @@ class CreateEventState {
       suggestedGroups: suggestedGroups ?? this.suggestedGroups,
       selectedGroup: selectedGroup ?? this.selectedGroup,
       groupId: groupId ?? this.groupId,
-      photo: photo ?? this.photo,
-      photoImage: photoImage ?? this.photoImage,
+      photo: clearPhoto ? null : (photo ?? this.photo),
+      photoImage: clearPhotoImage ? null : (photoImage ?? this.photoImage),
       errorCreatingEventMessage:
           errorCreatingEventMessage ?? this.errorCreatingEventMessage,
       isFormValid: isFormValid ?? this.isFormValid,

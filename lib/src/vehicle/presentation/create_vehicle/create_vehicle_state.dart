@@ -39,6 +39,8 @@ class CreateVehicleState {
     bool? isFormValid,
     bool? isLoading,
     CreateVehicleError? error,
+    bool clearMainPhoto = false,
+    bool clearMainPhotoImage = false,
   }) {
     return CreateVehicleState(
       nickname: nickname ?? this.nickname,
@@ -46,8 +48,10 @@ class CreateVehicleState {
       model: model ?? this.model,
       year: year ?? this.year,
       version: version ?? this.version,
-      mainPhoto: mainPhoto ?? this.mainPhoto,
-      mainPhotoImage: mainPhotoImage ?? this.mainPhotoImage,
+      mainPhoto: clearMainPhoto ? null : (mainPhoto ?? this.mainPhoto),
+      mainPhotoImage: clearMainPhotoImage
+          ? null
+          : (mainPhotoImage ?? this.mainPhotoImage),
       isFormValid: isFormValid ?? this.isFormValid,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,

@@ -49,18 +49,24 @@ class CreateGroupState {
     File? groupImage,
     bool? isFormValid,
     bool? isLoading,
+    bool clearBanner = false,
+    bool clearMainPhoto = false,
+    bool clearBannerImage = false,
+    bool clearGroupImage = false,
   }) {
     return CreateGroupState(
       name: name ?? this.name,
       description: description ?? this.description,
       visibility: visibility ?? this.visibility,
       cityId: cityId ?? this.cityId,
-      banner: banner ?? this.banner,
-      mainPhoto: mainPhoto ?? this.mainPhoto,
+      banner: clearBanner ? null : (banner ?? this.banner),
+      mainPhoto: clearMainPhoto ? null : (mainPhoto ?? this.mainPhoto),
       suggestedCities: suggestedCities ?? this.suggestedCities,
       error: error ?? this.error,
-      bannerImage: bannerImage ?? this.bannerImage,
-      groupImage: groupImage ?? this.groupImage,
+      bannerImage: clearBannerImage
+          ? null
+          : (bannerImage ?? this.bannerImage),
+      groupImage: clearGroupImage ? null : (groupImage ?? this.groupImage),
       isFormValid: isFormValid ?? this.isFormValid,
       isLoading: isLoading ?? this.isLoading,
     );

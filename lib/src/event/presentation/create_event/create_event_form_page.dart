@@ -211,6 +211,11 @@ class _CreateEventFormState extends ConsumerState<CreateEventFormPage> {
                       ImageInput(
                         onTap: () =>
                             ref.read(createEventVMProvider.notifier).setPhoto(),
+                        onRemove: state.photoImage != null
+                            ? () => ref
+                                  .read(createEventVMProvider.notifier)
+                                  .removePhoto()
+                            : null,
                         label: "Toque para selecionar a foto",
                         image: state.photoImage,
                       ),

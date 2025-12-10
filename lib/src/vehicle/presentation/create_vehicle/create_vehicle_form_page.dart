@@ -24,6 +24,7 @@ class CreateVehicleFormPage extends ConsumerStatefulWidget {
 
 class _CreateVehicleFormState extends ConsumerState<CreateVehicleFormPage> {
   final _formKey = GlobalKey<FormState>();
+  bool _isPickingImage = false;
 
   final _nicknameCtrl = TextEditingController();
   final _brandCtrl = TextEditingController();
@@ -38,18 +39,39 @@ class _CreateVehicleFormState extends ConsumerState<CreateVehicleFormPage> {
   }
 
   Future<void> _pickMainImage() async {
-    final picker = ImagePicker();
-    final XFile? xFile = await picker.pickImage(source: ImageSource.gallery);
+    if (_isPickingImage) return;
 
-    if (xFile != null) {
-      final file = File(xFile.path);
-      ref.read(createVehicleVMProvider.notifier).setMainPhotoImage(file);
+    setState(() {
+      _isPickingImage = true;
+    });
 
-      final mime = lookupMimeType(file.path);
-      if (mime == null) return;
-      final imageType = fromMime(mime);
-      ref.read(createVehicleVMProvider.notifier).setMainPhoto(imageType);
+    try {
+      final picker = ImagePicker();
+      final XFile? xFile = await picker.pickImage(source: ImageSource.gallery);
+
+      if (xFile != null) {
+        final file = File(xFile.path);
+        ref.read(createVehicleVMProvider.notifier).setMainPhotoImage(file);
+
+        final mime = lookupMimeType(file.path);
+        if (mime == null) return;
+        final imageType = fromMime(mime);
+        ref.read(createVehicleVMProvider.notifier).setMainPhoto(imageType);
+      }
+    } catch (e) {
+      print('error picking vehicle image');
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isPickingImage = false;
+        });
+      }
     }
+  }
+
+  void _removeMainImage() {
+    ref.read(createVehicleVMProvider.notifier).setMainPhotoImage(null);
+    ref.read(createVehicleVMProvider.notifier).setMainPhoto(null);
   }
 
   @override
@@ -215,8 +237,10 @@ class _CreateVehicleFormState extends ConsumerState<CreateVehicleFormPage> {
                       SizedBox(height: 8.h),
                       VehicleImageInput(
                         onTap: _pickMainImage,
+                        onRemove: state.mainPhotoImage != null
+                            ? _removeMainImage
+                            : null,
                         label: 'Toque para selecionar a foto do veículo',
-                        image: state.mainPhotoImage,
                       ),
                       SizedBox(height: 32.h),
                       SizedBox(

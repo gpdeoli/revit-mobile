@@ -126,18 +126,27 @@ class CreateEventViewModel extends Notifier<CreateEventState> {
 
     if (xFile != null) {
       final file = File(xFile.path);
-      state = state.copyWith(photoImage: file);
+      state = state.copyWith(photoImage: file, clearPhotoImage: false);
 
       final mime = lookupMimeType(file.path);
       if (mime != null) {
         final imageType = fromMime(mime);
-        state = state.copyWith(photo: imageType);
+        state = state.copyWith(photo: imageType, clearPhoto: false);
       }
     }
   }
 
   void setPhoto() {
     _pickPhoto();
+  }
+
+  void removePhoto() {
+    state = state.copyWith(
+      photoImage: null,
+      photo: null,
+      clearPhotoImage: true,
+      clearPhoto: true,
+    );
   }
 
   Future<void> _searchPlaces(String query) async {
@@ -267,9 +276,8 @@ class CreateEventViewModel extends Notifier<CreateEventState> {
 
     result.when(
       success: (_) {
-        if (context.mounted) {
-          context.pop();
-        }
+        context.pop();
+        ref.read(eventsVMProvider.notifier).loadEvents();
       },
       failure: (error) => _mapErrorToMessage(error),
     );

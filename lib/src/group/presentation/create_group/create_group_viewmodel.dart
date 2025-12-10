@@ -53,19 +53,31 @@ class CreateGroupViewModel extends Notifier<CreateGroupState> {
   }
 
   void setBanner(ImageMimetypes? banner) {
-    state = state.copyWith(banner: banner);
+    state = state.copyWith(
+      banner: banner,
+      clearBanner: banner == null,
+    );
   }
 
   void setMainPhoto(ImageMimetypes? mainPhoto) {
-    state = state.copyWith(mainPhoto: mainPhoto);
+    state = state.copyWith(
+      mainPhoto: mainPhoto,
+      clearMainPhoto: mainPhoto == null,
+    );
   }
 
   void setBannerImage(File? file) {
-    state = state.copyWith(bannerImage: file);
+    state = state.copyWith(
+      bannerImage: file,
+      clearBannerImage: file == null,
+    );
   }
 
   void setMainImage(File? file) {
-    state = state.copyWith(groupImage: file);
+    state = state.copyWith(
+      groupImage: file,
+      clearGroupImage: file == null,
+    );
   }
 
   String? validateName(String? value) {
