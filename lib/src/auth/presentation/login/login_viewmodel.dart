@@ -88,4 +88,6 @@ class LoginViewModel extends Notifier<LoginState> {
   }
 
   void goToRegister() => _router.pushNamed(Routes.registerName);
+
+  void goToForgotPassword() => _router.pushNamed(Routes.forgotPassword);
 }

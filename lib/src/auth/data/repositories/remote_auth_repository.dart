@@ -104,10 +104,9 @@ class RemoAuthRepository extends IAuthRepository {
     try {
       final _ = await _authService.requestResetPass(credentials);
       return Result.success(null);
-    } on RequestException catch (_) {
-      return Result.failure(RequestResetPassError.serverError);
     } catch (_) {
-      return Result.failure(RequestResetPassError.unknown);
+      // Sempre retorna Success independente do resultado
+      return Result.success(null);
     }
   }
 

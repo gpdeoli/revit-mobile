@@ -3,6 +3,8 @@ import 'package:revit_mobile/app/di/providers.dart';
 import 'package:revit_mobile/src/auth/data/datasources/auth_service.dart';
 import 'package:revit_mobile/src/auth/data/repositories/remote_auth_repository.dart';
 import 'package:revit_mobile/src/auth/domain/repositories/auth_repository.dart';
+import 'package:revit_mobile/src/auth/presentation/forgot_password/forgot_password_state.dart';
+import 'package:revit_mobile/src/auth/presentation/forgot_password/forgot_password_viewmodel.dart';
 import 'package:revit_mobile/src/auth/presentation/login/login_state.dart';
 import 'package:revit_mobile/src/auth/presentation/login/login_viewmodel.dart';
 import 'package:revit_mobile/src/auth/presentation/register/birthdate/register_birthdate_state.dart';
@@ -30,6 +32,11 @@ final authRepositoryProvider = Provider<IAuthRepository>(
 final loginViewModelProvider =
     NotifierProvider.autoDispose<LoginViewModel, LoginState>(
       LoginViewModel.new,
+    );
+
+final forgotPasswordViewModelProvider =
+    NotifierProvider.autoDispose<ForgotPasswordViewModel, ForgotPasswordState>(
+      ForgotPasswordViewModel.new,
     );
 
 final registerStateProvider = Provider<RegisterState>((_) => RegisterState());

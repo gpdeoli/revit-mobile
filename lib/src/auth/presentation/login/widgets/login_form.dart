@@ -85,7 +85,7 @@ class LoginForm extends ConsumerWidget {
             onValueChanged: vm.setPassword,
             validator: vm.validatePassword,
           ),
-          _ForgotPasswordButton(onTap: () {}),
+          _ForgotPasswordButton(onTap: vm.goToForgotPassword),
 
           SizedBox(
             width: double.infinity,

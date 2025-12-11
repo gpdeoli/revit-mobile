@@ -2,6 +2,7 @@ class Routes {
   static const maps = "maps";
 
   static const login = "login";
+  static const forgotPassword = "forgot-password";
 
   static const registerRoot = "register";
   static const registerName = "name";

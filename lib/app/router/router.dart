@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:revit_mobile/app/di/providers.dart';
 import 'package:revit_mobile/app/router/routes.dart';
+import 'package:revit_mobile/src/auth/presentation/forgot_password/forgot_password_page.dart';
 import 'package:revit_mobile/src/auth/presentation/login/login_page.dart';
 import 'package:revit_mobile/src/auth/presentation/register/birthdate/register_birthdate_page.dart';
 import 'package:revit_mobile/src/auth/presentation/register/email/register_email_page.dart';
@@ -43,6 +44,13 @@ class AppRouter {
         name: Routes.login,
         path: '/login',
         builder: (context, state) => LoginPage(),
+      ),
+
+      // forgot password page
+      GoRoute(
+        name: Routes.forgotPassword,
+        path: '/forgot-password',
+        builder: (context, state) => const ForgotPasswordPage(),
       ),
 
       // register page flux
@@ -222,6 +230,7 @@ class AppRouter {
     final String requestedLocation = state.uri.path;
     const List<String> authPages = [
       '/login',
+      '/forgot-password',
       '/name',
       '/email',
       '/birthdate',

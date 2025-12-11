@@ -12,7 +12,6 @@ import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/maps/domain/place.dart';
 import 'package:revit_mobile/src/maps/domain/user_location.dart';
 import 'package:go_router/go_router.dart';
-import 'package:revit_mobile/src/maps/domain/route_creation_result.dart';
 import 'package:revit_mobile/src/route/presentation/route_invite/widgets/route_invite_popup.dart';
 import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
