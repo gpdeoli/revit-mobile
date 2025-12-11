@@ -33,6 +33,20 @@ class Group {
   final int totalMembers;
 
   factory Group.fromJson(Map<String, dynamic> json) {
+    final memberTypeJson = json['memberType'];
+    MemberType? memberType;
+
+    if (memberTypeJson != null) {
+      try {
+        memberType = MemberType.values.firstWhere(
+          (e) => e.toString() == 'MemberType.$memberTypeJson',
+        );
+      } catch (_) {
+        // If memberType value doesn't match any enum, return null
+        memberType = null;
+      }
+    }
+
     return Group(
       id: json['id'] as int,
       name: json['name'] as String,
@@ -45,9 +59,7 @@ class Group {
       ),
       city: json['city'] as String,
       state: json['state'] as String,
-      memberType: MemberType.values.firstWhere(
-        (e) => e.toString() == 'MemberType.${json['memberType']}',
-      ),
+      memberType: memberType,
       friendsInGroup: (json['friendsInGroup'] as List<dynamic>)
           .map((item) => FriendInGroup.fromJson(item as Map<String, dynamic>))
           .toList(),

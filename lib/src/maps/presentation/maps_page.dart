@@ -11,7 +11,9 @@ import 'package:revit_mobile/app/di/maps_provider.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/maps/domain/place.dart';
 import 'package:revit_mobile/src/maps/domain/user_location.dart';
-import 'package:revit_mobile/src/route/presentation/route_invite/widgets/route_invite_dialog.dart';
+import 'package:go_router/go_router.dart';
+import 'package:revit_mobile/src/maps/domain/route_creation_result.dart';
+import 'package:revit_mobile/src/route/presentation/route_invite/widgets/route_invite_popup.dart';
 import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
@@ -65,6 +67,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     _listenToGetRouteError();
     _listenToWebSocketError();
     _listenToNearbyUsers();
+    _listenToRouteInvite();
 
     return Stack(
       alignment: Alignment.topCenter,
@@ -133,7 +136,7 @@ class _MapsPageState extends ConsumerState<MapsPage> {
                     heroTag: 'create_route_fab',
                     backgroundColor: AppColors.orange500,
                     foregroundColor: Colors.white,
-                    onPressed: () => _showRouteInviteDialog(context),
+                    onPressed: () => _createRoute(context),
                     icon: const Icon(Icons.route),
                     label: const Text('Criar Rota'),
                   ),
@@ -141,6 +144,18 @@ class _MapsPageState extends ConsumerState<MapsPage> {
             ],
           ),
         ),
+        // Popup de convite de rota
+        if (state.currentRouteInvite != null)
+          RouteInvitePopup(
+            routeInvite: state.currentRouteInvite!,
+            onAccept: () => _acceptRouteInvite(context),
+            onDecline: () {
+              ref.read(mapVMProvider.notifier).clearRouteInvite();
+            },
+            onDismiss: () {
+              ref.read(mapVMProvider.notifier).clearRouteInvite();
+            },
+          ),
       ],
     );
   }
@@ -271,6 +286,47 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     );
   }
 
+  void _listenToRouteInvite() {
+    ref.listen(mapVMProvider.select((state) => state.currentRouteInvite), (
+      previous,
+      next,
+    ) {
+      // O popup será exibido automaticamente quando currentRouteInvite não for null
+    });
+  }
+
+  Future<void> _acceptRouteInvite(BuildContext context) async {
+    try {
+      final currentPosition = await gl.Geolocator.getCurrentPosition();
+      if (!mounted) return;
+
+      final result = await ref
+          .read(mapVMProvider.notifier)
+          .acceptRouteInvite(
+            currentPosition.latitude,
+            currentPosition.longitude,
+          );
+
+      if (!mounted) return;
+
+      result.when(
+        success: (routeCreationResult) {
+          context.push('/route/preview', extra: routeCreationResult);
+        },
+        failure: (errorMessage) {
+          CustomSnackbar.show(context, errorMessage, isError: true);
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      CustomSnackbar.show(
+        context,
+        'Erro ao aceitar convite. Tente novamente.',
+        isError: true,
+      );
+    }
+  }
+
   Future<void> _selectPlace(Place place) async {
     _searchController.clear();
     ref.read(mapVMProvider.notifier).setPlaceQuery('');
@@ -374,39 +430,9 @@ class _MapsPageState extends ConsumerState<MapsPage> {
     }
   }
 
-  Future<void> _showRouteInviteDialog(BuildContext context) async {
+  Future<void> _createRoute(BuildContext context) async {
     final selectedPlace = ref.read(mapVMProvider).selectedPlace;
     if (selectedPlace == null) return;
-
-    try {
-      final currentPosition = await gl.Geolocator.getCurrentPosition();
-      if (!mounted) return;
-
-      await showDialog(
-        context: context,
-        builder: (dialogContext) => RouteInviteDialog(
-          latitude: currentPosition.latitude,
-          longitude: currentPosition.longitude,
-          onConfirm: (selectedUserIds) async {
-            await _createRouteWithInvites(selectedPlace, selectedUserIds);
-          },
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      CustomSnackbar.show(
-        context,
-        'Erro ao obter localização. Tente novamente.',
-        isError: true,
-      );
-    }
-  }
-
-  Future<void> _createRouteWithInvites(
-    Place destination,
-    Set<int> invitedUserIds,
-  ) async {
-    if (!mounted) return;
 
     try {
       final currentPosition = await gl.Geolocator.getCurrentPosition();
@@ -420,27 +446,25 @@ class _MapsPageState extends ConsumerState<MapsPage> {
         longitude: currentPosition.longitude,
       );
 
-      await ref.read(mapVMProvider.notifier).drawRoute(origin, destination);
+      final result = await ref
+          .read(mapVMProvider.notifier)
+          .createRoute(origin, selectedPlace);
 
       if (!mounted) return;
-      if (invitedUserIds.isNotEmpty) {
-        CustomSnackbar.show(
-          context,
-          'Rota criada e ${invitedUserIds.length} usuário(s) convidado(s)!',
-          isError: false,
-        );
-      } else {
-        CustomSnackbar.show(
-          context,
-          'Rota criada com sucesso!',
-          isError: false,
-        );
-      }
+
+      result.when(
+        success: (routeCreationResult) {
+          context.push('/route/preview', extra: routeCreationResult);
+        },
+        failure: (errorMessage) {
+          CustomSnackbar.show(context, errorMessage, isError: true);
+        },
+      );
     } catch (e) {
       if (!mounted) return;
       CustomSnackbar.show(
         context,
-        'Erro ao criar rota. Tente novamente.',
+        'Erro ao obter localização. Tente novamente.',
         isError: true,
       );
     }

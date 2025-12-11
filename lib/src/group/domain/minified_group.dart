@@ -18,14 +18,26 @@ class MinifiedGroup {
   });
 
   factory MinifiedGroup.fromJson(Map<String, dynamic> json) {
+    final memberTypeJson = json['memberType'];
+    MemberType? memberType;
+
+    if (memberTypeJson != null) {
+      try {
+        memberType = MemberType.values.firstWhere(
+          (e) => e.toString() == 'MemberType.$memberTypeJson',
+        );
+      } catch (_) {
+        // If memberType value doesn't match any enum, return null
+        memberType = null;
+      }
+    }
+
     return MinifiedGroup(
       id: json['id'] as int,
       name: json['name'] as String,
       bannerUrl: json['banner'] as String?,
       mainPhotoUrl: json['mainPhoto'] as String?,
-      memberType: MemberType.values.firstWhere(
-        (e) => e.toString() == 'MemberType.${json['memberType']}',
-      ),
+      memberType: memberType,
       totalMembers: json['totalMembers'] as int,
     );
   }

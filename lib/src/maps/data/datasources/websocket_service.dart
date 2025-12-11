@@ -2,7 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:revit_mobile/src/auth/data/datasources/auth_service.dart';
+import 'package:revit_mobile/src/maps/data/models/leave_route_event.dart';
+import 'package:revit_mobile/src/maps/data/models/participant_finish_route_event.dart';
 import 'package:revit_mobile/src/maps/data/models/put_user_location_event.dart';
+import 'package:revit_mobile/src/maps/data/models/start_route_event.dart';
+import 'package:revit_mobile/src/maps/domain/route_invite.dart';
+import 'package:revit_mobile/src/maps/domain/start_route_received.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:revit_mobile/src/maps/domain/user_location.dart';
@@ -21,6 +26,14 @@ class WebSocketService {
 
   final _userMovedController = StreamController<UserLocation>.broadcast();
   Stream<UserLocation> get userMovedStream => _userMovedController.stream;
+
+  final _routeInviteController = StreamController<RouteInvite>.broadcast();
+  Stream<RouteInvite> get routeInviteStream => _routeInviteController.stream;
+
+  final _startRouteReceivedController =
+      StreamController<StartRouteReceived>.broadcast();
+  Stream<StartRouteReceived> get startRouteReceivedStream =>
+      _startRouteReceivedController.stream;
 
   bool get isConnected => _channel != null && _channel?.closeCode == null;
 
@@ -87,6 +100,16 @@ class WebSocketService {
         final userLocation = UserLocation.fromJson(payload);
         _userMovedController.add(userLocation);
         break;
+      case 'route-invite':
+        if (payload == null) return;
+        final routeInvite = RouteInvite.fromJson(payload);
+        _routeInviteController.add(routeInvite);
+        break;
+      case 'start-route':
+        if (payload == null) return;
+        final startRouteReceived = StartRouteReceived.fromJson(payload);
+        _startRouteReceivedController.add(startRouteReceived);
+        break;
       default:
         break;
     }
@@ -100,6 +123,45 @@ class WebSocketService {
 
     final message = jsonEncode(
       PutUserLocationEvent.toJsonPayload(lat: lat, long: lng),
+    );
+
+    _channel?.sink.add(message);
+  }
+
+  Future<void> sendLeaveRoute(double lat, double lng) async {
+    if (!isConnected) {
+      print("WebSocket not connected when sending leave route");
+      return;
+    }
+
+    final message = jsonEncode(
+      LeaveRouteEvent.toJsonPayload(lat: lat, long: lng),
+    );
+
+    print("Sending leave route: $message");
+
+    _channel?.sink.add(message);
+  }
+
+  Future<void> sendStartRoute(int routeId) async {
+    if (!isConnected) {
+      print("WebSocket not connected when sending start route");
+      return;
+    }
+
+    final message = jsonEncode(StartRouteEvent.toJsonPayload(routeId: routeId));
+
+    _channel?.sink.add(message);
+  }
+
+  Future<void> sendParticipantFinishRoute(double lat, double lng) async {
+    if (!isConnected) {
+      print("WebSocket not connected when sending participant finish route");
+      return;
+    }
+
+    final message = jsonEncode(
+      ParticipantFinishRouteEvent.toJsonPayload(lat: lat, long: lng),
     );
 
     _channel?.sink.add(message);

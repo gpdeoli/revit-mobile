@@ -1,0 +1,1 @@
+enum CreateRouteError { serverError, unknown }

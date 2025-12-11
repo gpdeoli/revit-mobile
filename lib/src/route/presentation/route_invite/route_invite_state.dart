@@ -1,5 +1,5 @@
 import 'package:revit_mobile/src/maps/domain/inputs/route_invite_filters.dart';
-import 'package:revit_mobile/src/maps/domain/route_invite_user.dart';
+import 'package:revit_mobile/src/route/domain/route_invite_user.dart';
 
 class RouteInviteState {
   const RouteInviteState({
@@ -36,5 +36,3 @@ class RouteInviteState {
     );
   }
 }
-
-

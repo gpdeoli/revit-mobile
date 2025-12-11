@@ -21,6 +21,7 @@ class Routes {
   static const eventDetails = "event-details";
   static const eventSubscribers = "event-subscribers";
   static const notifications = "notifications";
+  static const routePreview = "route-preview";
   static const profile = "profile";
   static const vehicles = "vehicles";
   static const createVehicle = "create-vehicle";

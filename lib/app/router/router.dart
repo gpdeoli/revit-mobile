@@ -15,7 +15,9 @@ import 'package:revit_mobile/src/group/presentation/create_group/create_group_fo
 import 'package:revit_mobile/src/group/presentation/group_details/group_details_page.dart';
 import 'package:revit_mobile/src/group/presentation/groups/groups_page.dart';
 import 'package:revit_mobile/src/group/presentation/members/members_page.dart';
+import 'package:revit_mobile/src/maps/domain/route_creation_result.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_page.dart';
+import 'package:revit_mobile/src/route/presentation/route_preview/route_preview_page.dart';
 import 'package:revit_mobile/src/shared/widgets/base_layout.dart';
 import 'package:revit_mobile/src/explore/explore_page_layout.dart';
 import 'package:revit_mobile/src/event/presentation/events/events_page.dart';
@@ -82,6 +84,18 @@ class AppRouter {
             name: Routes.maps,
             path: '/',
             builder: (context, state) => MapsPage(),
+          ),
+          GoRoute(
+            name: Routes.routePreview,
+            path: '/route/preview',
+            builder: (context, state) {
+              final routeCreationResult = state.extra as RouteCreationResult;
+              return RoutePreviewPage(
+                routePath: routeCreationResult.routePath,
+                routeId: routeCreationResult.routeId,
+                isGuest: routeCreationResult.isGuest,
+              );
+            },
           ),
           ShellRoute(
             builder: (context, state, child) => ExplorePageLayout(child: child),

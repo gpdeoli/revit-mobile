@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
-import 'package:revit_mobile/src/maps/domain/route_invite_user.dart';
+import 'package:revit_mobile/src/route/domain/route_invite_user.dart';
 
 class RouteInviteUserItem extends StatelessWidget {
   const RouteInviteUserItem({
