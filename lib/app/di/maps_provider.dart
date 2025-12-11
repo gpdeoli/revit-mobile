@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:revit_mobile/app/di/auth_providers.dart';
 import 'package:revit_mobile/app/di/providers.dart';
+import 'package:revit_mobile/src/auth/data/datasources/auth_service.dart';
 import 'package:revit_mobile/src/maps/data/datasources/directions_service.dart';
 import 'package:revit_mobile/src/maps/data/datasources/geocoding_service.dart';
 import 'package:revit_mobile/src/maps/data/datasources/route_invite_service.dart';
@@ -13,8 +15,9 @@ import 'package:revit_mobile/src/maps/domain/repositories/route_invite_repositor
 import 'package:revit_mobile/src/maps/domain/repositories/websocket_repository.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_state.dart';
 import 'package:revit_mobile/src/maps/presentation/maps_viewmodel.dart';
-import 'package:revit_mobile/src/maps/presentation/route_invite/route_invite_state.dart';
-import 'package:revit_mobile/src/maps/presentation/route_invite/route_invite_viewmodel.dart';
+import 'package:revit_mobile/src/route/presentation/route_invite/route_invite_state.dart';
+import 'package:revit_mobile/src/route/presentation/route_invite/route_invite_viewmodel.dart';
+import 'package:revit_mobile/src/shared/datasource/secure_storage.dart';
 
 final _mapboxDioProvider = Provider<Dio>(
   (ref) => Dio(
@@ -43,14 +46,15 @@ final _directionsServiceProvider = Provider<DirectionsService>(
 
 final mapsRepositoryProvider = Provider<MapRepository>(
   (ref) => RemoteMapRepository(
-    ref.read(_geocodingServiceProvider),
-    ref.read(_directionsServiceProvider),
+    ref.read<GeocodingService>(_geocodingServiceProvider),
+    ref.read<DirectionsService>(_directionsServiceProvider),
   ),
 );
 
 final _webSocketServiceProvider = Provider<WebSocketService>(
   (ref) => WebSocketService(
-    ref.read(secureStorageProvider),
+    ref.read<SecureStorage>(secureStorageProvider),
+    ref.read<AuthService>(authServiceProvider),
     const String.fromEnvironment("SERVER_HOST"),
   ),
 );

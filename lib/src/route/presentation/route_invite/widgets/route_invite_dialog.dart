@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:revit_mobile/app/di/maps_provider.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
-import 'package:revit_mobile/src/maps/presentation/route_invite/widgets/route_invite_user_item.dart';
+import 'package:revit_mobile/src/route/presentation/route_invite/widgets/route_invite_user_item.dart';
 
 class RouteInviteDialog extends ConsumerWidget {
   const RouteInviteDialog({
@@ -26,9 +26,7 @@ class RouteInviteDialog extends ConsumerWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: Container(
         height: MediaQuery.of(context).size.height * 0.7,
         padding: EdgeInsets.all(16.w),
@@ -120,9 +118,7 @@ class RouteInviteDialog extends ConsumerWidget {
                     backgroundColor: AppColors.orange500,
                     foregroundColor: Colors.white,
                   ),
-                  child: Text(
-                    'Confirmar (${state.selectedUserIds.length})',
-                  ),
+                  child: Text('Confirmar (${state.selectedUserIds.length})'),
                 ),
               ],
             ),
@@ -134,10 +130,7 @@ class RouteInviteDialog extends ConsumerWidget {
 }
 
 class _LoadMoreButton extends StatelessWidget {
-  const _LoadMoreButton({
-    required this.isLoading,
-    required this.onTap,
-  });
+  const _LoadMoreButton({required this.isLoading, required this.onTap});
 
   final bool isLoading;
   final VoidCallback onTap;
@@ -166,4 +159,3 @@ class _LoadMoreButton extends StatelessWidget {
     );
   }
 }
-

@@ -16,13 +16,13 @@ import 'package:revit_mobile/src/auth/presentation/register/password/register_pa
 import 'package:revit_mobile/src/auth/presentation/register/password/register_password_state.dart';
 import 'package:revit_mobile/src/auth/presentation/register/register_state.dart';
 
-final _authServiceProvider = Provider<AuthService>(
+final authServiceProvider = Provider<AuthService>(
   (ref) => AuthService(ref.read(apiClientProvider)),
 );
 
 final authRepositoryProvider = Provider<IAuthRepository>(
   (ref) => RemoAuthRepository(
-    ref.read(_authServiceProvider),
+    ref.read(authServiceProvider),
     ref.read(secureStorageProvider),
   ),
 );

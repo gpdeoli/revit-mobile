@@ -23,7 +23,6 @@ class MapsViewModel extends Notifier<MapState> {
       _userMovedSubscription?.cancel();
       _cleanupTimer?.cancel();
       _debounceTimer?.cancel();
-      _webSocketRepository.disconnect();
     });
 
     _initializeWebSocket();

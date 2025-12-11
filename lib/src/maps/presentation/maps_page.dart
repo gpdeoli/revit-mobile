@@ -11,7 +11,7 @@ import 'package:revit_mobile/app/di/maps_provider.dart';
 import 'package:revit_mobile/app/themes/colors.dart';
 import 'package:revit_mobile/src/maps/domain/place.dart';
 import 'package:revit_mobile/src/maps/domain/user_location.dart';
-import 'package:revit_mobile/src/maps/presentation/route_invite/widgets/route_invite_dialog.dart';
+import 'package:revit_mobile/src/route/presentation/route_invite/widgets/route_invite_dialog.dart';
 import 'package:revit_mobile/src/shared/widgets/custom_snackbar.dart';
 import 'package:revit_mobile/src/shared/widgets/text_input.dart';
 
@@ -120,6 +120,12 @@ class _MapsPageState extends ConsumerState<MapsPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              FloatingActionButton(
+                heroTag: 'recenter_camera_fab',
+                backgroundColor: colorScheme.surface,
+                onPressed: _recenterCamera,
+                child: Icon(Icons.my_location, color: colorScheme.onSurface),
+              ),
               if (state.selectedPlace != null)
                 Padding(
                   padding: EdgeInsets.only(bottom: 16.h),
@@ -132,12 +138,6 @@ class _MapsPageState extends ConsumerState<MapsPage> {
                     label: const Text('Criar Rota'),
                   ),
                 ),
-              FloatingActionButton(
-                heroTag: 'recenter_camera_fab',
-                backgroundColor: colorScheme.surface,
-                onPressed: _recenterCamera,
-                child: Icon(Icons.my_location, color: colorScheme.onSurface),
-              ),
             ],
           ),
         ),

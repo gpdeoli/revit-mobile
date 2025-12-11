@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:revit_mobile/app/di/maps_provider.dart';
 import 'package:revit_mobile/src/maps/domain/inputs/route_invite_filters.dart';
-import 'package:revit_mobile/src/maps/presentation/route_invite/route_invite_state.dart';
+import 'package:revit_mobile/src/route/presentation/route_invite/route_invite_state.dart';
 
 class RouteInviteViewModel extends Notifier<RouteInviteState> {
   RouteInviteViewModel(this.coordinates);

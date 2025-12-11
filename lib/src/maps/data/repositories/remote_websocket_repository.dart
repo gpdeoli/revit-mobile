@@ -28,11 +28,6 @@ class RemoteWebSocketRepository implements WebSocketRepository {
   }
 
   @override
-  Future<void> disconnect() async {
-    await _webSocketService.disconnect();
-  }
-
-  @override
   Future<void> sendUserLocation(double lat, double lng) async {
     try {
       await _webSocketService.sendUserLocation(lat, lng);
